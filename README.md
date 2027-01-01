@@ -4,7 +4,9 @@ Check the setup instructions in a Node.js or Python project before a new contrib
 
 ## Test the beta
 
-Open [the demo](docs/index.html) in a browser and press **Test FirstRun**. Expect **3 of 3 passed**. No account or terminal is required. These three checks run offline on sample files. The saved results for 100 public repositories include separate Linux installation and startup attempts.
+Open [the demo](https://mr-zeek112.github.io/firstRun/) in a browser and press **Test FirstRun**. Expect **3 of 3 passed**. No account or terminal is required. These three checks run offline on sample files. The saved results for 100 public repositories include separate Linux installation and startup attempts.
+
+[Report a problem](https://github.com/Mr-ZeeK112/firstRun/issues/new). Please include what you expected and what happened.
 
 FirstRun found local instructions to check in 71 of the same 100 repositories, up from 45. The other 29 had only workflow or configuration evidence. In a prepared environment, all 100 installation commands completed, including an alternate Poetry dependency. The 90 successful startup checks covered imports, command help and a source file. None of nine server apps was confirmed ready. See [all 100 outcomes](benchmark/RUNS.md) and [test conditions](benchmark/README.md).
 
