@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com https://raw.githubusercontent.com">
+<title>FirstRun · GitHub setup checker</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192539;--muted:#58677a;--rule:#dbe1e9;--blue:#254edb;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f4f6fa;font:15px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1130px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+header>div,.brand,.row,.tools,.tabs,.top,footer,.summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.top,footer{justify-content:space-between}
+header>div{height:68px}.brand{font-size:23px;letter-spacing:-1px;font-weight:790}
+.small,.kicker,.code,footer,summary{font:600 12px/1.5 var(--mono)}
+.small,footer{color:var(--muted)}.small{display:flex;align-items:center;gap:8px}
+.small:before{content:'';width:8px;height:8px;border-radius:50%;background:#18966a}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.053em;line-height:1.12;margin:0 0 12px}
+p{margin:0;color:var(--muted)}.intro{margin:37px 0 26px}.intro p{font-size:16px}
+button,.upload{font:inherit;font-weight:600;font-size:14px;cursor:pointer;border:1px solid #cbd4e1;background:white;color:var(--ink);border-radius:8px;padding:10px 15px}
+button:hover,.upload:hover{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid #7396ff;outline-offset:2px}
+.tools{padding-bottom:16px}.upload{margin-left:auto;background:var(--blue);color:white;border-color:var(--blue)}.upload:hover{background:#163bb4;color:white}
+button[aria-pressed=true]{color:var(--blue);border-color:#8099f9;background:#edf1ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+section{background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:0 3px 7px #17273f06;min-width:0;overflow:hidden}
+.top{padding:17px 20px;border-bottom:1px solid var(--rule)}
+h2{font-size:17px;letter-spacing:-.03em;margin:0}
+.tabs{gap:0;background:#1b273d;padding:0 10px}
+.tabs button,.tabs button[aria-pressed=true]{border:0;border-radius:0;padding:14px;font:13px var(--mono);color:#abb9cf;background:none;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:white;border-color:#91afff}
+textarea{display:block;resize:vertical;width:100%;height:270px;background:#101c30;color:#e4edff;font:14px/1.65 var(--mono);padding:18px 22px;border:0;tab-size:2}
+textarea:focus-visible{outline-offset:-3px}
+.files{padding:15px 20px 18px}.kicker{letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+label{display:flex;align-items:center;gap:5px;cursor:pointer;font:13px var(--mono);padding:4px 0}
+input{accent-color:var(--blue);width:16px;height:16px;margin:0 3px 0 0}
+.summary{padding:14px 20px;gap:18px;font-size:14px;font-weight:650;background:#f9fafc;border-bottom:1px solid var(--rule)}
+.item{padding:15px 20px;border-bottom:1px solid var(--rule)}
+.item:last-child{border:none}.code{font-size:12px;color:#ba3326}.item p{margin-top:5px;font-size:14px;color:#38465b;overflow-wrap:anywhere}
+.warning{color:#925b03}.ok{color:#08764d}.item .row{justify-content:space-between}
+.item details,details.item{margin:0} .item strong.code{font-size:15px}.item .code{font:650 14px system-ui,sans-serif} #mode:before{display:none} .item strong{overflow-wrap:anywhere} #export{font-size:12px;padding:5px 10px}.top{min-height:66px}
+.smallprint{font:11px var(--mono);color:var(--muted);margin-top:6px} footer{margin:20px 0 32px;font-weight:400;gap:8px}
+details{margin-top:18px;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--ink);padding:6px 0}#notice{color:#ae331d;margin-bottom:8px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.intro{margin:24px 0 20px}.tools{gap:6px}button,.upload{font-size:13px;padding:9px 10px}.upload{margin-left:0}textarea{height:238px;font-size:13px}.tabs button{padding:12px}.top,.item,.summary,.files{padding:13px 15px}.top{min-height:50px}.small{font-size:11px}.summary{gap:12px}.brand{font-size:20px}}
+.intro{margin:30px 0 22px}h1{font-size:clamp(29px,3.2vw,42px)}
+.scanbar{display:flex;align-items:stretch;gap:10px}input[type=text],select{font:inherit;color:var(--ink);background:white;border:1px solid #bdcbe1;border-radius:8px;width:100%;min-width:0;height:46px;margin:0;padding:0 13px}
+.scanbar button{white-space:nowrap;margin:0;min-width:129px}
+#notice{min-height:25px;font-size:13px;margin:8px 0 12px;color:var(--muted);overflow-wrap:anywhere}
+#notice.bad{color:#a02d1e}button:disabled{opacity:.6;cursor:wait}
+#path{background:#1b273d;border-radius:0;color:white;border:none;font:14px var(--mono)}
+#path option{background:#1b273d}.top{padding:12px 17px;min-height:60px}
+#flags{align-items:flex-start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+label{overflow-wrap:anywhere;display:flex}input[type=checkbox]{flex:none}
+#try{margin-top:14px}#try input{font:14px var(--mono)}
+#details .item{padding:12px 16px}#details p{overflow-wrap:anywhere}
+#scope strong{font-size:16px}#scope p{font-size:14px}
+#source{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#exports{padding:15px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+#exports button{padding:9px 11px;font-size:13px}
+#upload{margin-left:auto}
+#flagsMore{margin:0;padding:14px 18px}#flagsMore summary{font:600 13px system-ui}
+#stats{gap:12px}#analysis{scroll-margin:12px}
+#saveInfo{font-size:13px;padding:0 17px 10px}
+#jump{display:none}
+@media(max-width:780px){
+.intro{margin:22px 0 17px}.intro p{font-size:14px}.scanbar{gap:6px}.scanbar button{min-width:70px;flex:none}#repoform{flex-direction:column}#repoform button{width:100%}#exports button{min-width:85px;padding:9px 5px}
+input[type=text]{font-size:16px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#upload{margin:0}#jump{display:block;grid-column:1/-1;background:#e6edff;color:#163da1;border-color:#b7c8f8}
+textarea{height:185px;font-size:14px}
+#flags{grid-template-columns:1fr}#try{margin-top:12px}#notice{margin:7px 0 10px}.top{min-height:48px}
+#exports button{flex:1}#try input{font-size:16px} .files{padding-top:10px}header>div{height:60px}}
+#archive{margin:0 0 18px;padding:12px 15px;border:1px solid var(--rule);border-radius:10px;background:white}
+#archive summary{font:650 14px system-ui;color:var(--blue)}
+#archive select{margin:10px 0;font-size:15px}#archive a{color:var(--blue);font-weight:600}
+#answer{overflow-wrap:anywhere;margin-top:9px;font-size:14px} #archive p{margin-bottom:6px}
+.kicker{overflow-wrap:anywhere;max-width:100%}
+#quick{display:flex;gap:15px;align-items:center;margin:0 0 18px;padding:16px;background:#e7edff;border-radius:12px;border:1px solid #c7d5ff}
+#quick button{margin:0;flex-shrink:0}#quick p{font-size:14px;color:#253e72}
+#quick.done{background:#e5f6ef;border-color:#afe2ca}#quick.done p{color:#085c44}
+#runstatus{border-left:3px solid #3456c5;padding:4px 11px;margin:10px 0;line-height:1.6;overflow-wrap:anywhere}
+#archive .ok{color:#066947}#archive .warning{color:#8d4804}
+#archive{overflow-wrap:anywhere}#archive select{max-width:100%;text-overflow:ellipsis}
+@media(max-width:620px){#quick{display:block}#quick button{width:100%;margin-bottom:10px}#quick p{font-size:13px}header>div{gap:4px}.small{font-size:10px}}
+</style>
+<header><div><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#254edb"/><path d="M8 10l8 8-8 8M18 25h10" fill="none" stroke="white" stroke-width="3.3" stroke-linejoin="round"/></svg>FirstRun</div><div class="small">v0.4.0 · Beta</div></div></header>
+<main>
+<div class="intro"><h1>Check a project’s setup guide</h1><p>Paste a public GitHub link or try an example. FirstRun reads instructions without running any code.</p></div>
+<div id="quick"><button class="upload" id="selftest">Test FirstRun</button><p id="testresult" role="status">New here? Try three built-in checks offline. You don’t need to type anything.</p></div>
+<form id="repoform"  class="scanbar"><input aria-label="Public GitHub project" type="text" id="url" placeholder="https://github.com/expressjs/express" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required><button class="upload" id="scanbtn">Scan GitHub</button></form>
+<p role="status" id="notice">GitHub scans need internet. Local files and examples stay on your device.</p>
+<div class="tools"><button id="broken">Broken example</button><button id="fixed">Fixed example</button><button id="python">Python example</button>
+<button id="upload">Select files</button><input hidden id="picker" type="file" multiple><button id="jump">See setup report ↓</button></div>
+<details id="archive"><summary>Explore 100 saved test results offline</summary><p>Recorded on December 31, 2026. These tests ran on Linux. Your phone only displays the results.</p><label><input id="previous" type="checkbox">Show only the 55 previously unassessed projects</label><p id="counts"></p><select id="repos" aria-label="Saved GitHub test"></select><div id="runstatus"></div><p id="result"></p><a id="snapshot" target="_blank" rel="noopener noreferrer">Open the tested version on GitHub</a></details>
+<div class="grid">
+<section><div class="top"><h2>Project files</h2><span class="small" id="mode">Editable copy</span></div>
+<select id="path" aria-label="File to edit"></select>
+<textarea id="edit" aria-label="Edit this file" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+<details id="flagsMore"><summary>Other files in this project</summary><div id="flags"></div></details>
+<div class="files"><h2>Check a command</h2><p>Compare one command with these files. The command never runs.</p>
+<form class="scanbar" id="try"><input type="text" id="cmd" placeholder="npm run dev" aria-label="Command to check" required autocapitalize="off" autocomplete="off" spellcheck="false"><button id="checkbtn">Check</button></form>
+<p id="answer" role="status"></p></div></section>
+<section id="analysis"><div class="top"><h2>Setup report</h2><span id="source"></span></div>
+<div aria-live="polite"><div class="summary" id="stats"></div><div id="scope"></div><div id="findings"></div><div id="details"></div></div>
+<div id="exports"><button id="save" class="upload" style="margin-left:0">Save report</button><button id="export">Save JSON</button><button id="badge">Save badge</button></div><p id="saveInfo">The badge shows this guide check only. Scan again after changes.</p>
+</section>
+</div>
+<details><summary>Which files should I select?</summary>For Node.js select README.md and package.json together. For Python select README.md or README.rst with pyproject.toml or requirements.txt and any script mentioned in the guide. Include the lockfile, templates and setup guides when available. Omitted files can cause warnings. Never select private keys or .env files. Use the desktop tool for individual source file syntax.</details>
+<details><summary>What does the report mean?</summary>A local step is an instruction for this project. A package-name check only checks the name in an installation command. FirstRun skips commands it cannot verify. It can miss other commands entirely. A successful check cannot confirm that an application starts.</details>
+<footer><span>FirstRun 0.4.0 · MIT</span><span>Node.js + Python · No account required</span></footer>
+</main>
+<script>
+'use strict';
+/* bundle */
+const el=id=>document.getElementById(id);
+const editor=el('edit');
+let active,files,report,origin,edited,requestID=0;
+function part(parent,tag,text,cls=''){
+ const child=document.createElement(tag);
+ child.textContent=text;child.className=cls;parent.append(child);return child;
+}
+function note(text,bad=false){el('notice').textContent=text;el('notice').className=bad?'bad':'';}
+function jump(){el('analysis').scrollIntoView({block:'start'});}
+function render(){
+ report=scan(files);
+ if(origin)report.source={...origin,edited};
+ el('source').textContent=(origin?origin.repo+' · '+origin.sha.slice(0,7):report.ecosystem)+(edited?' · edited':'');
+ for(const key of ['findings','scope','stats','details'])el(key).replaceChildren();
+ const n=report.findings.filter(f=>f.level==='error').length,w=report.findings.length-n;
+ part(el('stats'),'span',report.checked+' checked');
+ part(el('stats'),'span',n+' error'+(n===1?'':'s'),n?'error code':'ok');
+ part(el('stats'),'span',w+' warning'+(w===1?'':'s'),w?'warning':'ok');
+ const box=part(el('scope'),'div','','item');
+ part(box,'strong',statusText(report),n?'error code':report.status==='checked'?'ok':'warning');
+ part(box,'p',report.documents.length+(report.documents.length===1?' guide':' guides')+' read · '+report.localChecked+(report.localChecked===1?' local step':' local steps')+' checked · '+report.packageChecks+(report.packageChecks===1?' package name':' package names')+' checked · '+report.skipped.length+' skipped');
+ if(report.evidence)part(box,'p',evidenceText(report.evidence));
+ if(report.node?.comparison)part(box,'p',report.node.comparison);
+ const titles={WORKSPACE_REVIEW:'Specify the project folder',NO_STEPS:'No local steps to check',LOCK_MISSING:'Missing lockfile',TEMPLATE_MISSING:'Missing settings example',SCRIPT_MISSING:'Unknown command',NODE_UNDOCUMENTED:'Missing Node.js version',README_MISSING:'Missing setup guide',PACKAGE_MISSING:'Missing project files',PACKAGE_INVALID:'Invalid package.json',NODE_VERSION_REVIEW:'Check the Node.js version',DIRECTORY_CHANGED:'Different folder',MANAGER_MISMATCH:'Check the package manager',REQUIREMENTS_MISSING:'Missing requirements file',PYTHON_FILE_REVIEW:'Check the Python filename',PYTHON_CONFIG_MISSING:'Missing Python settings',PYTHON_BUILD_MISSING:'Missing Python build settings'};
+ for(const f of report.findings.slice(0,60)){
+  const item=part(el('findings'),'div','','item'),row=part(item,'div','','row');
+  part(row,'span',titles[f.code]||f.code,'code '+f.level);
+  part(row,'span',f.file+(f.line>1?' · Line '+f.line:''),'kicker');
+  part(item,'p',f.message);
+ }
+ const more=part(el('details'),'details','','item');
+ part(more,'summary','Show files and command details');
+ for(const doc of report.documents){
+  part(more,'strong',doc);
+  const rows=[...report.steps,...report.skipped].filter(s=>s.file===doc).sort((a,b)=>a.line-b.line);
+  for(const s of rows.slice(0,100))part(more,'p','Line '+s.line+' · '+(s.reason?'Skipped — '+s.reason:'Checked '+(s.script||s.target||s.template||s.kind)));
+  if(!rows.length)part(more,'p','No recognized commands.');
+ }
+ if(report.detected>100||report.findings.length>60)part(more,'p','Save the report to see every result.');
+ el('answer').textContent='';
+}
+function select(name){active=name;el('path').value=name;editor.value=files[name]??'';}
+function changed(){
+ edited=true;for(const key of Object.keys(samples))el(key).setAttribute('aria-pressed','false');render();
+}
+function loadProject(data,sample,source){
+ requestID++;el('scanbtn').disabled=false;el('scanbtn').textContent='Scan GitHub';
+ files={...data};origin=source;edited=false;
+ for(const key of Object.keys(samples))el(key).setAttribute('aria-pressed',String(sample===key));
+ const names=[...guides(files),...Object.keys(files).filter(k=>!isDoc(k)&&isText(k))];
+ if(!names.length)names.push('README.md');
+ el('path').replaceChildren();
+ for(const name of names)part(el('path'),'option',name).value=name;
+ select(names[0]);el('flags').replaceChildren();
+ const others=Object.keys(files).filter(k=>files[k]===true);
+ const choices=files['package.json']!==undefined?inputs.slice(2):['requirements.txt','app.py','main.py','setup.py','Pipfile'];
+ for(const name of new Set([...choices,...others])){
+   const label=part(el('flags'),'label',''),input=part(label,'input','');
+   input.type='checkbox';input.checked=!!files[name];label.append(name);
+   input.onchange=()=>{if(input.checked)files[name]=true;else delete files[name];changed()};
+ }
+ el('cmd').value='';el('cmd').placeholder=files['package.json']!==undefined?'npm run dev':'python app.py';
+ note(source?'Loaded '+source.repo+'. Editing changes this copy only.':'GitHub scans need internet. Local files and examples stay on your device.');
+ render();
+}
+for(const k of Object.keys(samples))el(k).onclick=()=>loadProject(samples[k],k);
+el('jump').onclick=jump;
+el('path').onchange=()=>select(el('path').value);
+editor.oninput=()=>{files[active]=editor.value;changed()};
+el('repoform').onsubmit=async e=>{
+ e.preventDefault();
+ const id=++requestID;
+ el('scanbtn').disabled=true;el('scanbtn').textContent='Reading…';note('Reading the public GitHub repository. Previous results remain below.');
+ try{
+  const result=await github(el('url').value);
+  if(id!==requestID)return;
+  loadProject(result.files,null,result.source);
+  if(window.innerWidth<=780)jump();
+ }catch(err){if(id===requestID)note(err.message+' Previous results are unchanged. Try Select files if the browser blocks GitHub.',true);}
+ finally{if(id===requestID){el('scanbtn').disabled=false;el('scanbtn').textContent='Scan GitHub';}}
+};
+el('try').onsubmit=e=>{
+ e.preventDefault();
+ const value=el('cmd').value.trim();
+ const isolated=Object.fromEntries(Object.entries(files).filter(([k])=>!isDoc(k)));
+ const r=scan({...isolated,'README.md':'~~~sh\n'+value+'\n~~~'});
+ const finding=r.findings.find(f=>f.level==='error'||f.line===2);
+ el('answer').textContent=finding?finding.message:r.localChecked?'Matched the selected project files. Nothing was executed.':r.packageChecks?'Package name matched.':'Could not check that command against these files.';
+ el('answer').className=finding||!r.checked?'warning':'ok';
+};
+el('upload').onclick=()=>el('picker').click();
+el('picker').onchange=async e=>{
+ const all=Array.from(e.target.files);e.target.value='';
+ if(!all.length)return;
+ const data=Object.create(null);
+ let total=0;
+ try{
+  for(const file of all){
+   const name=file.name;
+   if(!wanted(name))continue;
+   if(Object.hasOwn(data,name))throw Error('Choose files from a single project.');
+   if(isText(name)){
+    total+=file.size;
+    if(file.size>2097152||total>6291456)throw Error('Choose files under 2 MiB each and 6 MiB combined.');
+    data[name]=await file.text();
+   }else data[name]=true;
+  }
+  if(!Object.keys(data).length)throw Error('Select a setup guide and project settings together.');
+  loadProject(data);
+ }catch(err){note(err.message,true);}
+};
+function save(name,text,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+el('save').onclick=()=>save('firstrun-report.txt',reportText(report),'text/plain');
+el('export').onclick=()=>save('firstrun-report.json',JSON.stringify(report,null,2),'application/json');
+el('badge').onclick=()=>save('firstrun.svg',badge(report),'image/svg+xml');
+el('selftest').onclick=()=>{
+ const bad=scan(samples.broken),good=scan(samples.fixed),py=scan(samples.python);
+ const checks=[bad.findings.some(f=>f.code==='SCRIPT_MISSING'),good.status==='checked'&&good.localChecked===3,py.status==='checked'&&py.localChecked===2];
+ const passed=checks.filter(Boolean).length;
+ el('quick').className=passed===3?'done':'';
+ el('testresult').textContent=passed===3?'3 of 3 passed. FirstRun found the missing command, recognized the fix and checked the Python example.':'Only '+passed+' of 3 passed. Please send a screenshot.';
+};
+function filterSaved(){
+ el('repos').replaceChildren();
+ let first=-1,total=0,passed=0;
+ for(const [i,row] of saved.entries()){
+   if(el('previous').checked&&!row[9].previouslyUnassessed)continue;
+   if(first<0)first=i;
+   total++;if(row[9].startup==='passed')passed++;
+   part(el('repos'),'option',(i+1)+'. '+row[0]).value=String(i);
+ }
+ el('counts').textContent=passed+' of '+total+' startup checks passed. Libraries were imported and command-line tools were opened with --help. No server was confirmed ready.';
+ showSaved(first);
+}
+el('previous').onchange=filterSaved;
+function showSaved(i){
+ const [repo,sha,docs,local,names,skipped,state,codes,evidence,run]=saved[i];
+ const card=el('runstatus');card.replaceChildren();
+ const modes={cli:'Command help',app:'App startup',import:'Library import',file:'Source file'};
+ part(card,'strong','Installation '+run.install+' · '+modes[run.mode]+' '+run.startup,run.startup==='passed'?'ok':'warning');
+ part(card,'p',run.note);
+ if(evidence)part(card,'p',evidenceText(evidence));
+ el('result').textContent=statusText({status:state})+'. Guides read: '+docs+'. Local steps checked: '+local+'. Package names checked: '+names+'. Skipped: '+skipped+'.'+(codes.length?' Findings: '+codes.join(', ')+'.':'');
+ el('snapshot').href='https://github.com/'+repo+'/tree/'+sha;
+}
+el('repos').onchange=()=>showSaved(Number(el('repos').value));
+filterSaved();
+loadProject(samples.broken,'broken');
+</script>
+</html>

@@ -1,0 +1,2469 @@
+[
+  {
+    "repo": "expressjs/express",
+    "sha": "2b40687138943154feb41dbf378b3c795db54c72",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "sahat/hackathon-starter",
+    "sha": "e62029faa925a8d0ed9d963f3029afa8aa5585c7",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 1,
+        "detail": "TypeError: Cannot read properties of undefined (reading 'startsWith')"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The application expects BASE_URL and other local settings. No credentials were supplied."
+  },
+  {
+    "repo": "gothinkster/node-express-realworld-example-app",
+    "sha": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 127,
+        "detail": "> nx serve  sh: 1: nx: not found"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The start script calls Nx, which was absent from the production dependencies."
+  },
+  {
+    "repo": "bradtraversy/node_passport_login",
+    "sha": "6545697043ad713aa1e46da214a13c952a9611ea",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 1,
+        "detail": "Error: listen EPERM: operation not permitted 0.0.0.0:5000"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The server tried to listen on port 5000. The sandbox blocks sockets."
+  },
+  {
+    "repo": "mdn/express-locallibrary-tutorial",
+    "sha": "c58e408e8634765f0e32e60dd85de9f3dd65063d",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "timed out",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": null,
+        "detail": " (node:14) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information. (Use "
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The server process exceeded 12 seconds. No service readiness was verified."
+  },
+  {
+    "repo": "heroku/node-js-getting-started",
+    "sha": "8225dc9aa2da5bf03c63b97bf7a05ca9ff3aeb37",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "unconfirmed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The process exited with code 0. The sandbox blocks listening sockets, so the server remains unconfirmed."
+  },
+  {
+    "repo": "socketio/chat-example",
+    "sha": "07a183a618aea3e1c7f63c8d9bb1fcb78a1e99e8",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 1,
+        "detail": "Error: Could not locate the bindings file. Tried:"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The SQLite native binding was absent. Automatic installation scripts were disabled."
+  },
+  {
+    "repo": "taniarascia/webpack-boilerplate",
+    "sha": "4b2fb72fc022708c27c9ff88011b9c20cce61394",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 127,
+        "detail": "> cross-env NODE_ENV=development webpack serve --config config/webpack.dev.js  sh: 1: cross-env: not found"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The start script needs cross-env, which was absent from the production dependencies."
+  },
+  {
+    "repo": "louislam/uptime-kuma",
+    "sha": "f890e8941de7c53c782f225b5ed4012b097bd699",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 1,
+        "detail": "2026-12-31T08:47:07Z [SERVER] ERROR: Error: Cannot find 'dist/index.html', did you install correctly?"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The server could not find the built frontend in dist/index.html."
+  },
+  {
+    "repo": "hagopj13/node-express-boilerplate",
+    "sha": "179ae84efec61b14206d0305d941daed6c6d07f9",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "timed out",
+    "tool": "node",
+    "mode": "app",
+    "entry": "start",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": null,
+        "detail": "Error: connect EPERM /tmp/.pm2/interactor.sock Error: connect EPERM /tmp/.pm2/interactor.sock"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "PM2 could not connect to its local socket. The attempt timed out."
+  },
+  {
+    "repo": "typicode/json-server",
+    "sha": "e1c0e35969caf72df65f6f5e394b366d3c81fca9",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "json-server",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Built before installation."
+  },
+  {
+    "repo": "vercel/serve",
+    "sha": "fdb65e3ab49518711d5f6019e30c0e2f0bb7aebe",
+    "build": [
+      [
+        "npm",
+        "run",
+        "compile"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "failed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "serve",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 1,
+        "detail": "SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_interface_addresses returned Unknown system error 1 (Unknown system error 1) code: 'ERR_SYSTEM_ERROR',"
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The help command tried to inspect network interfaces. The isolated environment blocked it. Built before installation."
+  },
+  {
+    "repo": "axios/axios",
+    "sha": "e9c14fc86c19d0ae803f6b4f0cb318e6c94b1787",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "fastify/fastify",
+    "sha": "cacaf30e2d2b7e476baa06760ccf9aea4cd1d49a",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "juliangarnier/anime",
+    "sha": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "hakimel/reveal.js",
+    "sha": "e240e175232fa2de660a02bc0d7bf5f655b159bb",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "chartjs/Chart.js",
+    "sha": "1c935269fb6950c500804d2539eb3ad5ea26343c",
+    "build": [
+      [
+        "./node_modules/.bin/rollup",
+        "-c"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "iamkun/dayjs",
+    "sha": "64ab52953f8146a8d45f6cff90b0e3fe4e2a0111",
+    "build": [
+      [
+        "./node_modules/.bin/cross-env",
+        "BABEL_ENV=build",
+        "node",
+        "build"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "markedjs/marked",
+    "sha": "91c6660ed7171f2170a164c160dc848feb71411a",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build:esbuild"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "marked",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help. Built before installation."
+  },
+  {
+    "repo": "prettier/prettier",
+    "sha": "395fd1869d7207d88155f2176247fb44aced48e1",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "prettier",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "lodash/lodash",
+    "sha": "2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "chalk/chalk",
+    "sha": "96a79b9fd859b1d0b9e2d2a6ea53803262f22a7f",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "sindresorhus/ora",
+    "sha": "413994cb92cc3e895203ac02dae7aa7b75c01e76",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "yargs/yargs",
+    "sha": "3f99b828f79b0e3a75acc9be0ce9eac571e6e363",
+    "build": [
+      [
+        "npm",
+        "run",
+        "compile"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "tj/commander.js",
+    "sha": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "expressjs/generator",
+    "sha": "a1f384101a59cbade670e09b4d6f267c0759e9f1",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "express",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "koajs/koa",
+    "sha": "573597e51e5b7af56bcc3b3fde376bd10e96b81d",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build"
+      ],
+      [
+        "npm",
+        "run",
+        "postbuild"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "expressjs/cors",
+    "sha": "5317ebe670db2aaebc1d496eb5d33493deefb3ed",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "expressjs/morgan",
+    "sha": "b1272e70812dbc504321eeb5a43d14b0822c150d",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "helmetjs/helmet",
+    "sha": "6a011e7678f6e9f373b0057c57d8f4be880a87a9",
+    "build": [],
+    "profile": "tsx",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "file",
+    "entry": "index.ts",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "Installed with npm ci and loaded the TypeScript source with tsx."
+  },
+  {
+    "repo": "expressjs/body-parser",
+    "sha": "3767560e6de1fa7f981590545d4b1190890f5391",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "expressjs/session",
+    "sha": "6f32312b6fcec056db7566e8d4f56cf8c1df87f3",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "motdotla/dotenv",
+    "sha": "4c5450405612e4368e0d46d44da01942cf22a707",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "remy/nodemon",
+    "sha": "0285b6a830a13b4b9b10e26a5c44e6dad31340c3",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "nodemon",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "node-fetch/node-fetch",
+    "sha": "8b3320d2a7c07bce4afc6b2bf6c3bbddda85b01f",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "jquense/yup",
+    "sha": "ff31eee8a2b10c938bb3a22544d9e33957a8cf01",
+    "build": [
+      [
+        "./node_modules/.bin/tsc",
+        "--emitDeclarationOnly",
+        "-p",
+        ".",
+        "--outDir",
+        "dts"
+      ],
+      [
+        "./node_modules/.bin/rollup",
+        "-c",
+        "rollup.config.js"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "date-fns/date-fns",
+    "sha": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "build": [],
+    "profile": "ts-loader",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "subdirectory": "pkgs/core",
+    "previouslyUnassessed": false,
+    "note": "Installed the core package from pkgs/core and used a TypeScript loader for its declared entry."
+  },
+  {
+    "repo": "sindresorhus/got",
+    "sha": "4167819633e1f340d1279e35a9996676dcbbc35f",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "pinojs/pino",
+    "sha": "4a3746efaa3d36c9fcc64d5cb47edbba69dce9a7",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "winstonjs/winston",
+    "sha": "ff0b79de8562bb322c390fbc82fe71c11f373428",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "uuidjs/uuid",
+    "sha": "4337511b5539394296d45d1ce3e07daa51ce968a",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build",
+        "--",
+        "--no-pack"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "cli",
+    "entry": "uuid",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help. Built before installation."
+  },
+  {
+    "repo": "ai/nanoid",
+    "sha": "194748e3074ecf4252bde95afabf28141b83aade",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "jashkenas/underscore",
+    "sha": "6b47c22d0271cc166391de342a71b024a609a48c",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "jashkenas/backbone",
+    "sha": "79ce81ea7c55ab440fc201c964fe44706e5c57ac",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "jquery/jquery",
+    "sha": "1bb74a971d615351d3b9af62ef8a0f0e4b1a6286",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build",
+        "--",
+        "--version",
+        "4.1.0"
+      ]
+    ],
+    "profile": "archive-date",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "Built using the archive date and package version. Loaded jQuery with a simulated document in jsdom. Built before installation."
+  },
+  {
+    "repo": "moment/moment",
+    "sha": "c2a703a4d84aa57ee2722ff8fb4a8016279fb3c4",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "isaacs/node-glob",
+    "sha": "ac0c63f8803609e4cce4580815f87fa94d09ecae",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Built before installation."
+  },
+  {
+    "repo": "npm/node-semver",
+    "sha": "10745038c12c6f98e0079b3f28365f28bf74f8e2",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "highlightjs/highlight.js",
+    "sha": "5928b0971a17a11f435604ead10b3af3dc3d5cd6",
+    "build": [
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "installDirectory": "build/esm",
+    "previouslyUnassessed": false,
+    "note": "Installed and imported the generated build/esm package. Built before installation."
+  },
+  {
+    "repo": "expressjs/cookie-parser",
+    "sha": "1f2a3a2037c4efe01605e064e7cc326008be7287",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "node",
+    "mode": "import",
+    "entry": "package",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "psf/requests",
+    "sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "requests",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pallets/flask",
+    "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "flask",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "pallets/click",
+    "sha": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "click",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pallets/jinja",
+    "sha": "b09c8735acaa4c2672efd24a254c417c161c0ded",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "jinja2",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pallets/werkzeug",
+    "sha": "8c997aa1b7b7ebdf837be46896f26e1ac5d57ef9",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "werkzeug",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pallets/itsdangerous",
+    "sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "itsdangerous",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pallets/markupsafe",
+    "sha": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "markupsafe",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pallets/quart",
+    "sha": "f60ff61dfa6011e2a43e3693256d737ffae6cfba",
+    "build": [],
+    "profile": "py313",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "quart",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "Used Python 3.13. The contributor guide references a missing requirements/dev.txt file."
+  },
+  {
+    "repo": "encode/httpx",
+    "sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "httpx",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "encode/starlette",
+    "sha": "a82d6354056b4a4e6454d95868677077b7fbb60d",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "starlette",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "encode/uvicorn",
+    "sha": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "uvicorn",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "sha": "0a3e1fb457630be2825290c25cb681d915560c32",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "fastapi",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "fastapi/typer",
+    "sha": "df43d462110b7ae60c85fa1f9012e3ff14b498a2",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "typer",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pydantic/pydantic",
+    "sha": "46d5cfee040fbf054d1cf761dc834b7c70bcdfbb",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "pydantic",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pydantic/pydantic-settings",
+    "sha": "533010f0509559a6d4bc44ea72f721e69e23f77b",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "pydantic_settings",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "sha": "1f82b0cfe5e50b3e8a79458ccbac9df67b82a76c",
+    "build": [],
+    "profile": "offline-core",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "poetry",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "Alternate installation. Used released poetry-core in place of the Git dependency. The original Git dependency was not verified."
+  },
+  {
+    "repo": "psf/black",
+    "sha": "25038c7b9c4febfc3a9236d4b90f083bebcf3cc2",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "black",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "653e9c293291b41b9681f814cdfd15bae43b9cfa",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "pytest",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "pytest-dev/pytest-cov",
+    "sha": "a8cb1260170754f2aff9022cfd252c488098e813",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "pytest_cov",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pytest-dev/pytest-asyncio",
+    "sha": "1e5b49b99e5b6bdbf9c37739f1777884b6d22a73",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "pytest_asyncio",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "tox-dev/tox",
+    "sha": "9b921f9cf49d0760f2b0281d2c639dd11ae9b79d",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "tox",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "python-trio/trio",
+    "sha": "793f2671244b31ceec3c9159dba9545c275e493c",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "trio",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "agronholm/anyio",
+    "sha": "4078afb6268031c0268f32108a97a99c3265ff73",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "anyio",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "sha": "ab27bad433786d7b233cbd58d27bd9e20efd1914",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "urllib3",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "aio-libs/aiohttp",
+    "sha": "2413791790e00e00c539325eb82c4cc628d4c3f5",
+    "build": [],
+    "profile": "no-extensions",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "aiohttp",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "Used the supported pure Python build without optional compiled extensions."
+  },
+  {
+    "repo": "boto/boto3",
+    "sha": "6b608a2fd11662a5df586d513f8526255a156236",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "boto3",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "jazzband/pip-tools",
+    "sha": "882ff3fd282f8a0c12791880d9d47007956f3cfb",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "piptools",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "pypa/pip",
+    "sha": "a7ab6dae11d126342e0ec2e4e51837636d70d719",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "pip",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "pypa/build",
+    "sha": "d32859f0a174b6911526441fa5ebf541551868b8",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "build",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pypa/wheel",
+    "sha": "f5ccd6db79dd9f1de9497ddb72bc022583a5c51c",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "wheel",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "pypa/virtualenv",
+    "sha": "63129fe2c1a9afa0d84cca0aa991a803ff9d19ce",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "virtualenv",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "pypa/packaging",
+    "sha": "2903858e691f5e135cd4b95c2f7667b942da90ae",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "packaging",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pypa/sampleproject",
+    "sha": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "sample",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "pypa/twine",
+    "sha": "ecad921d4a44091bf01d5b9ec8833d51bfdf58eb",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "twine",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "pypa/pipx",
+    "sha": "0804e40807c333b5fac3a3432747054ae26eed91",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "pipx",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "pypa/setuptools",
+    "sha": "049ae8e3083514378aedb352a2017fbc306bd126",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "setuptools",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "rich",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "Textualize/textual",
+    "sha": "f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "textual",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "58cfdc637a73d96aa9b0869438727e6eb1e47585",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "tqdm",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "23fde017483ad355062e9d82f133db71064b03d0",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "attrs",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "henriquebastos/python-decouple",
+    "sha": "0573e6f96637f08fb4cb85e0552f0622d36827d4",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "decouple",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "theskumar/python-dotenv",
+    "sha": "3343253353f8a1a3acef6b2563c8f9a5d3206a4c",
+    "build": [],
+    "profile": "extras-cli",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "dotenv",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "Installed the optional CLI dependencies."
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "5455ef847853c62582bcb03092e85b042ab45ad8",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "humanize",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "python-babel/babel",
+    "sha": "0e03dd244135d84927626faa1f4f7a13ff69b84d",
+    "build": [],
+    "profile": "import-cldr",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "babel",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "Generated locale data from both checksum-verified CLDR 49 archives before installation."
+  },
+  {
+    "repo": "PyCQA/flake8",
+    "sha": "7773f57fbe72d55f0bc32908ed4b81c34b8d3a29",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "flake8",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "PyCQA/isort",
+    "sha": "96ddb65c1e2f80d653056a944a3d69e28bcb28a4",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "isort",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": true,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."
+  },
+  {
+    "repo": "PyCQA/pycodestyle",
+    "sha": "b157cc3b7e73870a87d59151001b9687395c73a2",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "pycodestyle",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "PyCQA/mccabe",
+    "sha": "7f9921b7c4eef88d3926b94d8b52f732255833db",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "mccabe",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed library loaded successfully."
+  },
+  {
+    "repo": "pylint-dev/pylint",
+    "sha": "99647994e72f32e1808a007d8986e73afccc009c",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "cli",
+    "entry": "pylint",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": true,
+    "note": "The installed command opened with --help."
+  },
+  {
+    "repo": "pygments/pygments",
+    "sha": "20a546bcd3567d637bac057203fc156a9e5823a6",
+    "build": [],
+    "profile": "",
+    "install": "passed",
+    "startup": "passed",
+    "tool": "python",
+    "mode": "import",
+    "entry": "pygments",
+    "isolation": "Bubblewrap, offline",
+    "stages": [
+      {
+        "exit": 0
+      },
+      {
+        "exit": 0
+      }
+    ],
+    "snapshotVersion": false,
+    "previouslyUnassessed": false,
+    "note": "The installed library loaded successfully."
+  }
+]

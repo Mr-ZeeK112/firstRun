@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com https://raw.githubusercontent.com">
+<title>FirstRun · GitHub setup checker</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192539;--muted:#58677a;--rule:#dbe1e9;--blue:#254edb;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f4f6fa;font:15px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1130px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+header>div,.brand,.row,.tools,.tabs,.top,footer,.summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div,.top,footer{justify-content:space-between}
+header>div{height:68px}.brand{font-size:23px;letter-spacing:-1px;font-weight:790}
+.small,.kicker,.code,footer,summary{font:600 12px/1.5 var(--mono)}
+.small,footer{color:var(--muted)}.small{display:flex;align-items:center;gap:8px}
+.small:before{content:'';width:8px;height:8px;border-radius:50%;background:#18966a}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.053em;line-height:1.12;margin:0 0 12px}
+p{margin:0;color:var(--muted)}.intro{margin:37px 0 26px}.intro p{font-size:16px}
+button,.upload{font:inherit;font-weight:600;font-size:14px;cursor:pointer;border:1px solid #cbd4e1;background:white;color:var(--ink);border-radius:8px;padding:10px 15px}
+button:hover,.upload:hover{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid #7396ff;outline-offset:2px}
+.tools{padding-bottom:16px}.upload{margin-left:auto;background:var(--blue);color:white;border-color:var(--blue)}.upload:hover{background:#163bb4;color:white}
+button[aria-pressed=true]{color:var(--blue);border-color:#8099f9;background:#edf1ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+section{background:white;border:1px solid var(--rule);border-radius:14px;box-shadow:0 3px 7px #17273f06;min-width:0;overflow:hidden}
+.top{padding:17px 20px;border-bottom:1px solid var(--rule)}
+h2{font-size:17px;letter-spacing:-.03em;margin:0}
+.tabs{gap:0;background:#1b273d;padding:0 10px}
+.tabs button,.tabs button[aria-pressed=true]{border:0;border-radius:0;padding:14px;font:13px var(--mono);color:#abb9cf;background:none;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:white;border-color:#91afff}
+textarea{display:block;resize:vertical;width:100%;height:270px;background:#101c30;color:#e4edff;font:14px/1.65 var(--mono);padding:18px 22px;border:0;tab-size:2}
+textarea:focus-visible{outline-offset:-3px}
+.files{padding:15px 20px 18px}.kicker{letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+label{display:flex;align-items:center;gap:5px;cursor:pointer;font:13px var(--mono);padding:4px 0}
+input{accent-color:var(--blue);width:16px;height:16px;margin:0 3px 0 0}
+.summary{padding:14px 20px;gap:18px;font-size:14px;font-weight:650;background:#f9fafc;border-bottom:1px solid var(--rule)}
+.item{padding:15px 20px;border-bottom:1px solid var(--rule)}
+.item:last-child{border:none}.code{font-size:12px;color:#ba3326}.item p{margin-top:5px;font-size:14px;color:#38465b;overflow-wrap:anywhere}
+.warning{color:#925b03}.ok{color:#08764d}.item .row{justify-content:space-between}
+.item details,details.item{margin:0} .item strong.code{font-size:15px}.item .code{font:650 14px system-ui,sans-serif} #mode:before{display:none} .item strong{overflow-wrap:anywhere} #export{font-size:12px;padding:5px 10px}.top{min-height:66px}
+.smallprint{font:11px var(--mono);color:var(--muted);margin-top:6px} footer{margin:20px 0 32px;font-weight:400;gap:8px}
+details{margin-top:18px;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--ink);padding:6px 0}#notice{color:#ae331d;margin-bottom:8px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.intro{margin:24px 0 20px}.tools{gap:6px}button,.upload{font-size:13px;padding:9px 10px}.upload{margin-left:0}textarea{height:238px;font-size:13px}.tabs button{padding:12px}.top,.item,.summary,.files{padding:13px 15px}.top{min-height:50px}.small{font-size:11px}.summary{gap:12px}.brand{font-size:20px}}
+.intro{margin:30px 0 22px}h1{font-size:clamp(29px,3.2vw,42px)}
+.scanbar{display:flex;align-items:stretch;gap:10px}input[type=text],select{font:inherit;color:var(--ink);background:white;border:1px solid #bdcbe1;border-radius:8px;width:100%;min-width:0;height:46px;margin:0;padding:0 13px}
+.scanbar button{white-space:nowrap;margin:0;min-width:129px}
+#notice{min-height:25px;font-size:13px;margin:8px 0 12px;color:var(--muted);overflow-wrap:anywhere}
+#notice.bad{color:#a02d1e}button:disabled{opacity:.6;cursor:wait}
+#path{background:#1b273d;border-radius:0;color:white;border:none;font:14px var(--mono)}
+#path option{background:#1b273d}.top{padding:12px 17px;min-height:60px}
+#flags{align-items:flex-start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+label{overflow-wrap:anywhere;display:flex}input[type=checkbox]{flex:none}
+#try{margin-top:14px}#try input{font:14px var(--mono)}
+#details .item{padding:12px 16px}#details p{overflow-wrap:anywhere}
+#scope strong{font-size:16px}#scope p{font-size:14px}
+#source{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#exports{padding:15px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+#exports button{padding:9px 11px;font-size:13px}
+#upload{margin-left:auto}
+#flagsMore{margin:0;padding:14px 18px}#flagsMore summary{font:600 13px system-ui}
+#stats{gap:12px}#analysis{scroll-margin:12px}
+#saveInfo{font-size:13px;padding:0 17px 10px}
+#jump{display:none}
+@media(max-width:780px){
+.intro{margin:22px 0 17px}.intro p{font-size:14px}.scanbar{gap:6px}.scanbar button{min-width:70px;flex:none}#repoform{flex-direction:column}#repoform button{width:100%}#exports button{min-width:85px;padding:9px 5px}
+input[type=text]{font-size:16px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#upload{margin:0}#jump{display:block;grid-column:1/-1;background:#e6edff;color:#163da1;border-color:#b7c8f8}
+textarea{height:185px;font-size:14px}
+#flags{grid-template-columns:1fr}#try{margin-top:12px}#notice{margin:7px 0 10px}.top{min-height:48px}
+#exports button{flex:1}#try input{font-size:16px} .files{padding-top:10px}header>div{height:60px}}
+#archive{margin:0 0 18px;padding:12px 15px;border:1px solid var(--rule);border-radius:10px;background:white}
+#archive summary{font:650 14px system-ui;color:var(--blue)}
+#archive select{margin:10px 0;font-size:15px}#archive a{color:var(--blue);font-weight:600}
+#answer{overflow-wrap:anywhere;margin-top:9px;font-size:14px} #archive p{margin-bottom:6px}
+.kicker{overflow-wrap:anywhere;max-width:100%}
+#quick{display:flex;gap:15px;align-items:center;margin:0 0 18px;padding:16px;background:#e7edff;border-radius:12px;border:1px solid #c7d5ff}
+#quick button{margin:0;flex-shrink:0}#quick p{font-size:14px;color:#253e72}
+#quick.done{background:#e5f6ef;border-color:#afe2ca}#quick.done p{color:#085c44}
+#runstatus{border-left:3px solid #3456c5;padding:4px 11px;margin:10px 0;line-height:1.6;overflow-wrap:anywhere}
+#archive .ok{color:#066947}#archive .warning{color:#8d4804}
+#archive{overflow-wrap:anywhere}#archive select{max-width:100%;text-overflow:ellipsis}
+@media(max-width:620px){#quick{display:block}#quick button{width:100%;margin-bottom:10px}#quick p{font-size:13px}header>div{gap:4px}.small{font-size:10px}}
+</style>
+<header><div><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#254edb"/><path d="M8 10l8 8-8 8M18 25h10" fill="none" stroke="white" stroke-width="3.3" stroke-linejoin="round"/></svg>FirstRun</div><div class="small">v0.4.0 · Beta</div></div></header>
+<main>
+<div class="intro"><h1>Check a project’s setup guide</h1><p>Paste a public GitHub link or try an example. FirstRun reads instructions without running any code.</p></div>
+<div id="quick"><button class="upload" id="selftest">Test FirstRun</button><p id="testresult" role="status">New here? Try three built-in checks offline. You don’t need to type anything.</p></div>
+<form id="repoform"  class="scanbar"><input aria-label="Public GitHub project" type="text" id="url" placeholder="https://github.com/expressjs/express" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required><button class="upload" id="scanbtn">Scan GitHub</button></form>
+<p role="status" id="notice">GitHub scans need internet. Local files and examples stay on your device.</p>
+<div class="tools"><button id="broken">Broken example</button><button id="fixed">Fixed example</button><button id="python">Python example</button>
+<button id="upload">Select files</button><input hidden id="picker" type="file" multiple><button id="jump">See setup report ↓</button></div>
+<details id="archive"><summary>Explore 100 saved test results offline</summary><p>Recorded on December 31, 2026. These tests ran on Linux. Your phone only displays the results.</p><label><input id="previous" type="checkbox">Show only the 55 previously unassessed projects</label><p id="counts"></p><select id="repos" aria-label="Saved GitHub test"></select><div id="runstatus"></div><p id="result"></p><a id="snapshot" target="_blank" rel="noopener noreferrer">Open the tested version on GitHub</a></details>
+<div class="grid">
+<section><div class="top"><h2>Project files</h2><span class="small" id="mode">Editable copy</span></div>
+<select id="path" aria-label="File to edit"></select>
+<textarea id="edit" aria-label="Edit this file" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+<details id="flagsMore"><summary>Other files in this project</summary><div id="flags"></div></details>
+<div class="files"><h2>Check a command</h2><p>Compare one command with these files. The command never runs.</p>
+<form class="scanbar" id="try"><input type="text" id="cmd" placeholder="npm run dev" aria-label="Command to check" required autocapitalize="off" autocomplete="off" spellcheck="false"><button id="checkbtn">Check</button></form>
+<p id="answer" role="status"></p></div></section>
+<section id="analysis"><div class="top"><h2>Setup report</h2><span id="source"></span></div>
+<div aria-live="polite"><div class="summary" id="stats"></div><div id="scope"></div><div id="findings"></div><div id="details"></div></div>
+<div id="exports"><button id="save" class="upload" style="margin-left:0">Save report</button><button id="export">Save JSON</button><button id="badge">Save badge</button></div><p id="saveInfo">The badge shows this guide check only. Scan again after changes.</p>
+</section>
+</div>
+<details><summary>Which files should I select?</summary>For Node.js select README.md and package.json together. For Python select README.md or README.rst with pyproject.toml or requirements.txt and any script mentioned in the guide. Include the lockfile, templates and setup guides when available. Omitted files can cause warnings. Never select private keys or .env files. Use the desktop tool for individual source file syntax.</details>
+<details><summary>What does the report mean?</summary>A local step is an instruction for this project. A package-name check only checks the name in an installation command. FirstRun skips commands it cannot verify. It can miss other commands entirely. A successful check cannot confirm that an application starts.</details>
+<footer><span>FirstRun 0.4.0 · MIT</span><span>Node.js + Python · No account required</span></footer>
+</main>
+<script>
+'use strict';
+// Interpret a small subset of Markdown and shell syntax. Never evaluate input.
+const tool = /^(?:npm|pnpm|yarn|bun|npx|bunx|node|cd|git clone|cp|copy|Copy-Item)(?: |$)/;
+const scriptName = /^[\w.:-]{1,100}$/;
+const cells = (text) =>
+  text
+    .replace(/^\||\|$/g, '')
+    .split('|')
+    .map((c) => c.trim().replace(/^[*\x60]+|[*\x60]+$/g, ''));
+const negative =
+  /\b(?:avoid|never|instead of|don't|do not|no longer|deprecated|removed|previously|not)\b/i;
+
+function* snippets(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  let consumer = false;
+  let fence,
+    shell,
+    table,
+    comment = false;
+  for (let index = 0; index < lines.length; index++) {
+    const line = index + 1;
+    let text = lines[index].trim().replace(/^>\s?/, '');
+    if (fence) {
+      if (text.startsWith(fence) && text.split(fence[0]).join('').trim() === '') fence = null;
+      else if (shell) yield { text, line, format: 'block', consumer };
+      continue;
+    }
+    if (comment) {
+      if (!text.includes('-->')) continue;
+      text = text.slice(text.indexOf('-->') + 3).trim();
+      comment = false;
+    }
+    text = text.replace(/<!--.*?-->/g, '');
+    if (text.includes('<!--')) {
+      comment = true;
+      text = text.split('<!--')[0];
+    }
+    const start = text.match(/^(\x60{3,}|~{3,})\s*(\S*)/);
+    if (start) {
+      table = null;
+      fence = start[1];
+      shell = /^(?:sh|shell|bash|zsh|console|terminal|shell-session|powershell|cmd|fish|)$/i.test(
+        start[2],
+      );
+      continue;
+    }
+    if (/^#{1,6}\s/.test(text)) {
+      consumer = false;
+      yield { reset: true };
+      table = null;
+      continue;
+    }
+    if (!text.includes('|')) table = null;
+    else if (/^\s*\|?\s*:?-{2,}:?\s*\|/.test(lines[index + 1] ?? '')) {
+      table = cells(text).map((t) => t.toLowerCase());
+      index++;
+      continue;
+    }
+    if (table) {
+      const row = cells(text);
+      for (let i = 0; i < row.length; i++) {
+        if (/^(?:scripts?|script name|npm script)$/.test(table[i]) && scriptName.test(row[i])) {
+          yield { text: 'npm run ' + row[i], line, format: 'table' };
+        } else if (tool.test(row[i])) yield { text: row[i], line, format: 'table' };
+      }
+      continue;
+    }
+    // Link labels often mention a command to explain it, without recommending it.
+    text = text.replace(/\[\x60[^\x60]+\x60 command\]\([^)]*\)/gi, '');
+    if (
+      /^(?:if (?:a|the|your) (?:readme|guide|documentation) (?:says|shows|mentions)|(?:bad|incorrect|broken) example:)/i.test(
+        text,
+      )
+    )
+      continue;
+    if (/\b(?:launching|starting|running) your (?:app|application)\b/i.test(text)) consumer = true;
+    if (/\badd (?:the following|these) (?:lines|scripts?|entries) to .?package\.json/i.test(text))
+      consumer = true;
+    const parts = text.split('\x60');
+    for (let i = 1; i + 1 < parts.length; i += 2) {
+      const cmd = parts[i].trim();
+      if (/^(npm init|npm run|npm run-script)$/.test(cmd)) continue;
+      if (
+        !negative.test(parts[i - 1].slice(-42)) &&
+        !/^\s+(?:is (?:wrong|deprecated|unsupported)|no longer)/i.test(parts[i + 1])
+      ) {
+        yield {
+          text: cmd,
+          line,
+          format: 'inline',
+          consumer: consumer || /\bsuch as\s*$/i.test(parts[i - 1]),
+        };
+      }
+    }
+    if (parts.length > 1) continue;
+    // For plain prose require an imperative cue or a standalone instruction.
+    const clean = text.replace(/^(?:[-*+]|\d+[.)])\s+/, '');
+    if (/^(?:npm|pnpm|yarn|bun) (?:install|i|add) (?:-|@|[\w.-]+(?:$|\s+--))/.test(clean)) {
+      yield { text: clean.replace(/[.!]$/, ''), line, format: 'plain' };
+      continue;
+    }
+    const sentenceInstall = clean.match(
+      /\b(?:run|execute|use|try|type)\s+((?:npm|pnpm|yarn|bun) (?:install|i|add) (?:--global |-g )?(?!to\b|and\b|in\b|for\b|first\b|then\b|before\b|from\b)(?:@[\w.-]+\/)?[\w.-]+(?:@[\w.^~-]+)?)/i,
+    );
+    if (sentenceInstall && !negative.test(clean.slice(0, sentenceInstall.index + 1))) {
+      yield { text: sentenceInstall[1].replace(/\.$/, ''), line, format: 'plain' };
+      continue;
+    }
+    const prose = clean.match(
+      /(?:^|\b(?:run|execute|use|try|type)\s+)((?:npm|pnpm|yarn|bun)\s+(?:(?:run|run-script)\s+[\w.:-]+|start|test|ci|install|i|dev|build))(?=\s|[,!.]|$)/i,
+    );
+    if (prose && !negative.test(clean.slice(0, prose.index + 1))) {
+      const cmd = prose[1].replace(/[.:]+$/, '');
+      if (prose.index === 0 && tool.test(clean) && !/[.!]$/.test(clean)) {
+        yield { text: clean, line, format: 'plain' };
+      } else yield { text: cmd, line, format: 'plain' };
+    }
+  }
+}
+
+function* commands(markdown) {
+  let scope = '',
+    clone = '';
+  for (const item of snippets(markdown)) {
+    if (item.reset) {
+      scope = '';
+      clone = '';
+      continue;
+    }
+    const statement = item.text
+      .replace(/^\$\s+/, '')
+      .replace(/\s+#.*$/, '')
+      .replace(/^SET\s+\w+=[^&]*&\s*/i, '')
+      .replace(/^\$env:\w+\s*=\s*[^;]+;\s*/i, '')
+      .replace(/^(?:\w+=\S+\s+)+/, '');
+    if (!statement || statement.startsWith('#')) continue;
+    for (const part of statement.split('&&')) {
+      const cmd = part.trim().replace(/\s+/g, ' ');
+      if (!tool.test(cmd)) continue;
+      const step = { line: item.line, format: item.format };
+      if (item.consumer) {
+        yield { ...step, skip: 'consumer application example' };
+        continue;
+      }
+      if (cmd.startsWith('git clone ')) {
+        const args = cmd
+          .slice(10)
+          .replace(/(?:^| )--depth(?:=| )\d+(?= |$)/g, '')
+          .trim()
+          .split(' ');
+        clone =
+          args[1] ??
+          args[0]
+            .replace(/\/$/, '')
+            .split('/')
+            .pop()
+            .replace(/\.git$/, '');
+        scope = '';
+        continue;
+      }
+      if (cmd.startsWith('cd ')) {
+        const dir = cmd.slice(3).replace(/^\.\//, '').replace(/\/$/, '');
+        if (dir !== '.') scope = dir === clone ? '' : 'other directory';
+        clone = '';
+        continue;
+      }
+      if (/^(?:(?:npm|pnpm|yarn|bun) (?:init|create) \S|(?:npx|bunx) create-)/.test(cmd)) {
+        scope = 'generated project';
+      }
+      if (scope) {
+        yield { ...step, skip: scope };
+        continue;
+      }
+      if (
+        /['"\x60|;<>\\$&]/.test(cmd) ||
+        / --(?:prefix|workspace|if-present|cwd|filter)| -[wC]\b/.test(cmd)
+      ) {
+        yield { ...step, skip: 'placeholder, optional or complex command' };
+        continue;
+      }
+      const copy = cmd.match(
+        /^(?:cp|copy|Copy-Item) (?:\.\/)?(\.env\.(?:example|sample|template)) (?:\.\/)?\.env$/i,
+      );
+      if (copy) {
+        yield { ...step, kind: 'template', template: copy[1].toLowerCase() };
+        continue;
+      }
+      const [manager, verb, ...args] = cmd.split(' ');
+      if (!['npm', 'yarn', 'pnpm', 'bun'].includes(manager)) {
+        yield { ...step, skip: 'external tool or runtime' };
+        continue;
+      }
+      step.manager = manager;
+      if ((!verb && manager === 'yarn') || ['install', 'i', 'ci', 'add'].includes(verb)) {
+        const names = args.filter((s) => !s.startsWith('-'));
+        if (
+          names.length === 1 &&
+          verb !== 'ci' &&
+          names[0].match(/^(@[\w.-]+\/)?[\w.-]+(@[\w.^~-]+)?$/)
+        ) {
+          yield { ...step, kind: 'package', name: names[0].replace(/(.)@[^/]+$/, '$1') };
+        } else if (
+          names.length ||
+          verb === 'add' ||
+          (verb === 'ci' && manager !== 'npm') ||
+          args.some(
+            (a) =>
+              ![
+                '--frozen-lockfile',
+                '--immutable',
+                '--ignore-scripts',
+                '--no-audit',
+                '--no-fund',
+                '--silent',
+              ].includes(a),
+          )
+        ) {
+          yield { ...step, skip: 'unsupported install arguments' };
+        } else
+          yield {
+            ...step,
+            kind: 'install',
+            method: verb === 'ci' ? 'ci' : 'install',
+            frozen: args.includes('--frozen-lockfile') || args.includes('--immutable'),
+            plain: args.length === 0,
+          };
+        continue;
+      }
+      let script;
+      if (['run', 'run-script'].includes(verb)) script = args[0];
+      else if (manager === 'npm') {
+        if (['start', 'stop', 'test', 't'].includes(verb)) script = verb === 't' ? 'test' : verb;
+      } else if (
+        ![
+          'help',
+          'info',
+          'config',
+          'list',
+          'cache',
+          'pack',
+          'link',
+          'init',
+          'create',
+          'dlx',
+          'exec',
+          'set',
+          'workspace',
+          'remove',
+          'upgrade',
+          'publish',
+          'version',
+          'global',
+          'x',
+          'add',
+          'why',
+        ].includes(verb)
+      )
+        script = verb;
+      if (script && scriptName.test(script) && !script.startsWith('-'))
+        yield { ...step, kind: 'script', script, shorthand: manager !== 'npm' && verb === script };
+      else yield { ...step, skip: 'other package manager operation' };
+    }
+  }
+}
+
+// Fallback evidence is separate from instructions found in a guide.
+const workflowPath = (name) => /^\.github\/workflows\/[\w.-]+\.ya?ml$/.test(name);
+const workspacePath = (name) => /^(?:packages|apps|pkgs)\/[\w-]+\/package\.json$/.test(name);
+const configPath = (name) =>
+  ['tox.ini', 'tox.toml', 'pytest.ini', 'noxfile.py', 'Makefile'].includes(name);
+const fileMarker = (name) =>
+  /^(?:(?:src\/)?[a-zA-Z_]\w*\/__(?:main|init)__\.py|src\/[\w-]+\.py|[\w.-]+\.(?:js|mjs|cjs)|scripts\/[\w-]+(?:\.sh|\.py)?|requirements\/[\w.-]+\.(?:txt|in))$/.test(
+    name,
+  );
+
+function findModule(files, name, executable = false) {
+  if (!/^[a-zA-Z_]\w*$/.test(name)) return;
+  const marker = executable ? '__main__' : '__init__';
+  for (const base of ['', 'src/']) {
+    for (const file of [base + name + '.py', base + name + '/' + marker + '.py'])
+      if (Object.hasOwn(files, file)) return file;
+  }
+}
+function toolConfig(files, tool) {
+  if (tool === 'tox')
+    return (
+      ['tox.ini', 'tox.toml'].find((k) => Object.hasOwn(files, k)) ??
+      (/^\[tool\.tox[.\]]/m.test(files['pyproject.toml']) ? 'pyproject.toml' : null)
+    );
+  if (tool === 'pytest')
+    return (
+      ['pytest.ini'].find((k) => Object.hasOwn(files, k)) ??
+      (/^\[tool\.pytest[.\]]/m.test(files['pyproject.toml']) ? 'pyproject.toml' : null)
+    );
+  if (tool === 'nox' && files['noxfile.py']) return 'noxfile.py';
+}
+function workspaceHint(files, finding) {
+  if (finding.code !== 'SCRIPT_MISSING') return;
+  const script = finding.message.match(/^No "([\w.:-]+)"/)?.[1];
+  if (!script) return;
+  const matches = [];
+  for (const key of Object.keys(files).filter(workspacePath).sort()) {
+    try {
+      const scripts = JSON.parse(files[key])?.scripts;
+      if (
+        scripts &&
+        Object.hasOwn(scripts, script) &&
+        typeof scripts[script] === 'string' &&
+        scripts[script].trim()
+      )
+        matches.push(key.slice(0, -13));
+    } catch {
+      /* An unreadable workspace cannot resolve a missing script. */
+    }
+  }
+  if (matches.length) {
+    finding.level = 'warning';
+    finding.code = 'WORKSPACE_REVIEW';
+    finding.message =
+      'The root has no "' +
+      script +
+      '" script. Found it in ' +
+      matches.slice(0, 4).join(', ') +
+      '. Specify the intended folder in the guide.';
+  }
+}
+function* workflowCommands(text) {
+  // Only direct shell lines. Ignore workflows changing the checkout or directory.
+  if (/working-directory\s*:/.test(text)) return;
+  let block = -1,
+    changed = false;
+  for (const [index, raw] of text.split(/\r?\n/).entries()) {
+    if (!raw.trim() || raw.trim().startsWith('#')) continue;
+    const indent = raw.length - raw.trimStart().length;
+    let cmd = raw.trim();
+    if (indent <= block) block = -1;
+    if (block < 0) {
+      const m = cmd.match(/^(?:-\s*)?run:\s*(.+)$/);
+      if (!m) continue;
+      cmd = m[1];
+      changed = false;
+      if (/^[|>][-+]?/.test(cmd)) {
+        block = indent;
+        continue;
+      }
+    }
+    if (/\b(?:cd|pushd)\s/.test(cmd)) changed = true;
+    if (changed || /[;&|$\\<>]/.test(cmd)) continue;
+    yield [index + 1, cmd.replace(/^(["'])(.*)\1$/, '$2').trim()];
+  }
+}
+function fallback(files, report) {
+  const pkg = files['package.json'] ? JSON.parse(files['package.json']) : null;
+  const workflows = Object.keys(files).filter(workflowPath).sort();
+  const results = [];
+  for (const file of workflows) {
+    for (const [line, cmd] of workflowCommands(files[file])) {
+      let target;
+      if (pkg) {
+        const script = cmd.match(/^(?:npm|pnpm|yarn|bun) (?:run )?([\w.:-]+)$/)?.[1];
+        if (script && typeof pkg.scripts?.[script] === 'string' && pkg.scripts[script].trim())
+          target = 'package.json';
+        if (/^npm ci(?: --[\w-]+)*$/.test(cmd))
+          target = ['package-lock.json', 'npm-shrinkwrap.json'].find((k) => files[k]);
+        if (/^(?:npm|pnpm|bun|yarn) (?:i|install)(?: --ignore-scripts)?$/.test(cmd))
+          target = 'package.json';
+      }
+      if (report.python) {
+        if (/^(?:uv (?:sync|build)|poetry install)(?: |$)/.test(cmd) && files['pyproject.toml'])
+          target = / --(?:frozen|locked)\b/.test(cmd)
+            ? files['uv.lock']
+              ? 'uv.lock'
+              : null
+            : 'pyproject.toml';
+        if (/^(?:python3? -m |uv )?pip install (?:-e )?\.(?: |$)/.test(cmd))
+          target = ['pyproject.toml', 'setup.py'].find((k) => files[k]);
+        const tool = cmd.match(/^(?:uv run |python3? -m )?(pytest|tox|nox)(?: |$)/)?.[1];
+        if (tool) target = toolConfig(files, tool);
+        if (/^scripts\/[\w-]+$/.test(cmd) && files[cmd]) target = cmd;
+      }
+      if (target)
+        results.push({ source: 'workflow', file, line, command: cmd.slice(0, 140), target });
+    }
+  }
+  if (results.length)
+    return results.sort(
+      (a, b) =>
+        Number(a.target === 'package.json' && a.command.endsWith('install')) -
+        Number(b.target === 'package.json' && b.command.endsWith('install')),
+    )[0];
+  const start = pkg?.scripts?.start;
+  const file = typeof start === 'string' && start.match(/^node (?:\.\/)?([\w.-]+\.[cm]?js)$/)?.[1];
+  if (file && files[file])
+    return { source: 'configuration', file: 'package.json', command: start, target: file };
+  if (report.python) {
+    const name = report.python.name?.replaceAll('-', '_').toLowerCase();
+    const mod = name && findModule(files, name);
+    if (mod)
+      return {
+        source: 'configuration',
+        file: files['pyproject.toml'] ? 'pyproject.toml' : 'setup.cfg',
+        target: mod,
+      };
+    const tool = ['tox', 'nox', 'pytest'].find((k) => toolConfig(files, k));
+    const config = ['setup.py', 'pyproject.toml'].find((k) => files[k]);
+    if (tool && config)
+      return { source: 'configuration', file: config, target: toolConfig(files, tool) };
+  }
+}
+
+
+const inputs = [
+  'README.md',
+  'package.json',
+  'package-lock.json',
+  'npm-shrinkwrap.json',
+  '.env.example',
+  '.env.sample',
+  '.env.template',
+  'server.js',
+  'pnpm-lock.yaml',
+  'yarn.lock',
+  'bun.lock',
+  'bun.lockb',
+];
+function isGuide(name) {
+  return /^readme(?:\.md|\.markdown)?$/i.test(name);
+}
+function guideName(names) {
+  const rank = (name) =>
+    name === 'README.md' ? 0 : /\.md$/i.test(name) ? 1 : /\.markdown$/i.test(name) ? 2 : 3;
+  return names.filter(isGuide).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))[0];
+}
+
+function nodeGuidance(readme) {
+  const lines = readme.split(/\r?\n/);
+  let policy = false,
+    fence;
+  for (let i = 0; i < lines.length; i++) {
+    const s = lines[i].trim();
+    if (fence) {
+      if (s.startsWith(fence)) fence = null;
+      continue;
+    }
+    const marker = s.match(/^(\x60{3,}|~{3,})/);
+    if (marker) {
+      fence = marker[1];
+      continue;
+    }
+    if (!/\bnode\b/i.test(s)) continue;
+    const text = s.replace(/\[([^\]]{1,120})\]\([^)]{0,600}\)/g, '$1').replace(/[*_\x60]/g, '');
+    const m = text.match(
+      /\bnode(?:\.js|js)?\b\s*(?:version\b\s*)?(?:LTS\b\s*)?[:=v~^<>\s-]*(\d{1,3}(?:\.\d+){0,2})\b/i,
+    );
+    if (m) return { type: 'number', value: m[1], line: i + 1 };
+    if (/\bnode(?:\.js|js)?\b.{0,45}\bLTS\b|\bLTS\b.{0,28}\bnode(?:\.js|js)?\b/i.test(text))
+      policy = { type: 'policy', line: i + 1 };
+  }
+  return policy || { type: 'missing' };
+}
+
+function suggestion(name, scripts, manager) {
+  const choices = Object.keys(scripts).filter(
+    (k) =>
+      /^[a-zA-Z0-9][\w.:-]{0,79}$/.test(k) && typeof scripts[k] === 'string' && scripts[k].trim(),
+  );
+  const preferred = { start: 'dev', dev: 'start', build: 'compile', serve: 'start' }[name];
+  const match =
+    choices.find((k) => k.toLowerCase() === name.toLowerCase()) ??
+    choices.find((k) => k === preferred);
+  if (match)
+    return (
+      'For ' +
+      (match === 'dev' ? 'development' : 'this project') +
+      ', try ' +
+      manager +
+      ' run ' +
+      match +
+      '.'
+    );
+  return choices.length
+    ? 'Choose a listed script, such as ' +
+        choices
+          .slice(0, 4)
+          .map((k) => manager + ' run ' + k)
+          .join(', ') +
+        '.'
+    : 'Define the script or correct the guide.';
+}
+
+function summarize(report) {
+  const failed = report.findings.some((f) => f.level === 'error');
+  report.status = failed
+    ? 'errors'
+    : !report.localChecked
+      ? report.evidence
+        ? 'evidence'
+        : 'unassessed'
+      : report.skipped.length
+        ? 'partial'
+        : report.findings.length
+          ? 'warnings'
+          : 'checked';
+  report.detected = report.checked + report.skipped.length;
+  report.coverage = report.detected ? Math.round((report.checked * 100) / report.detected) : null;
+  return report;
+}
+
+function check(files) {
+  const guide = guideName(Object.keys(files)) ?? 'README.md';
+  const findings = [];
+  const report = {
+    guide,
+    findings,
+    checked: 0,
+    localChecked: 0,
+    packageChecks: 0,
+    steps: [],
+    skipped: [],
+    installs: [],
+  };
+  const has = (name) => Object.hasOwn(files, name);
+  const add = (level, code, line, message, file = guide) =>
+    findings.push({ level, code, line, message, file });
+  if (!has(guide)) add('error', 'README_MISSING', 1, 'Add a README.md with instructions.');
+  if (!has('package.json'))
+    add(
+      'error',
+      'PACKAGE_MISSING',
+      1,
+      'Select the directory containing package.json.',
+      'package.json',
+    );
+  if (findings.length) return summarize(report);
+  let pkg;
+  try {
+    pkg = JSON.parse(files['package.json']);
+    if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) throw new Error();
+  } catch {
+    add('error', 'PACKAGE_INVALID', 1, 'Expected a valid JSON object.', 'package.json');
+    return summarize(report);
+  }
+  const scripts = pkg.scripts ?? {};
+  const available = (name) =>
+    Object.hasOwn(scripts, name) && typeof scripts[name] === 'string' && scripts[name].trim();
+  const locks = {
+    npm: ['package-lock.json', 'npm-shrinkwrap.json'],
+    pnpm: ['pnpm-lock.yaml'],
+    yarn: ['yarn.lock'],
+    bun: ['bun.lock', 'bun.lockb'],
+  };
+  const declared =
+    typeof pkg.packageManager === 'string'
+      ? pkg.packageManager.match(/^(npm|pnpm|yarn|bun)@/)?.[1]
+      : null;
+  const skip = (step, reason) =>
+    report.skipped.push({ line: step.line, format: step.format, reason });
+  for (const step of commands(files[guide])) {
+    const { line, format, kind, manager, script, template } = step;
+    if (step.skip) {
+      skip(step, step.skip);
+      continue;
+    }
+    if (kind === 'script' && step.shorthand && !available(script)) {
+      skip(step, 'possible executable or package manager command');
+      continue;
+    }
+    if (kind === 'package') {
+      if (step.name !== pkg.name) {
+        skip(step, 'different package or external dependency');
+        continue;
+      }
+      report.packageChecks++;
+    } else report.localChecked++;
+    report.checked++;
+    report.steps.push({ line, format, kind, manager, script, template });
+    if (kind === 'script') {
+      if (available(script) || (manager === 'npm' && script === 'start' && has('server.js')))
+        continue;
+      add(
+        'error',
+        'SCRIPT_MISSING',
+        line,
+        'No "' + script + '" script in package.json. ' + suggestion(script, scripts, manager),
+      );
+    }
+    if (kind === 'template' && !has(template)) {
+      const alt = inputs.find((x) => x.startsWith('.env.') && has(x));
+      add(
+        'error',
+        'TEMPLATE_MISSING',
+        line,
+        'Missing ' +
+          template +
+          '. ' +
+          (alt
+            ? 'Check whether you meant ' + alt + '.'
+            : 'Add a template with placeholder values.'),
+      );
+    }
+    if (kind === 'install') {
+      const { method } = step;
+      if (manager === 'npm' && step.plain && !report.installs.includes(method))
+        report.installs.push(method);
+      if ((method === 'ci' || step.frozen) && !locks[manager].some(has)) {
+        add(
+          'error',
+          'LOCK_MISSING',
+          line,
+          'Commit ' +
+            locks[manager][0] +
+            ' or document ' +
+            manager +
+            ' install without the lock requirement.',
+        );
+      }
+      if (
+        declared &&
+        declared !== manager &&
+        !findings.some((f) => f.code === 'MANAGER_MISMATCH')
+      ) {
+        add(
+          'warning',
+          'MANAGER_MISMATCH',
+          line,
+          'The project specifies ' +
+            declared +
+            '. Check whether the guide should use ' +
+            declared +
+            ' install.',
+        );
+      }
+    }
+  }
+  if (report.skipped.some((s) => s.reason === 'other directory'))
+    add(
+      'warning',
+      'DIRECTORY_CHANGED',
+      report.skipped.find((s) => s.reason === 'other directory').line,
+      'Skipped commands after a directory change. Check that folder separately.',
+    );
+  if (!report.localChecked)
+    add(
+      'warning',
+      'NO_STEPS',
+      1,
+      report.packageChecks
+        ? 'Only the package name matched. Could not assess local setup. Include commands for a fresh checkout.'
+        : 'Could not assess local setup. Add local commands or review the linked instructions manually.',
+    );
+  const engine = pkg.engines?.node;
+  report.node = engine ? nodeGuidance(files[guide]) : { type: 'not required' };
+  if (typeof engine === 'string' && report.node.type === 'missing') {
+    const range = /^[0-9xXv.<>|^~* =-]{1,72}$/.test(engine) ? ' (' + engine + ')' : '';
+    add(
+      'warning',
+      'NODE_UNDOCUMENTED',
+      1,
+      'Add the Node.js requirement from package.json' + range + ' to the guide.',
+    );
+  }
+  // Compare simple lower bounds only. Do not conflate a release checkout with this branch.
+  const lower = typeof engine === 'string' && engine.match(/^>=\s*(\d+)(?:\.\d+){0,2}$/);
+  if (
+    lower &&
+    report.node.type === 'number' &&
+    Number(report.node.value.split('.')[0]) < Number(lower[1])
+  ) {
+    const switches = report.steps.some(
+      (s) => s.kind === 'script' && /\bgit (?:checkout|switch)\s/.test(scripts[s.script] ?? ''),
+    );
+    if (switches)
+      report.node.comparison = 'Skipped because a documented script changes the checkout.';
+    else
+      add(
+        'warning',
+        'NODE_VERSION_REVIEW',
+        report.node.line,
+        'Check the documented Node.js version. This checkout requires ' + engine + '.',
+      );
+  }
+  return summarize(report);
+}
+
+
+
+const isDoc = (name) =>
+  (!/^(?:docs?|\.github)\/(?:tutorial|examples?|deprecated)\//i.test(name) &&
+    /^(?:docs?|\.github)\/(?:[\w-]+\/){1,2}(?:[0-9]+\.-)?(?:contribut(?:ing|or)(?:[-_]guide)?|developer[-_]guide|getting[-_]started|install(?:ing|ation)?|development|quickstart|setup)\.(?:md|rst|txt)$/i.test(
+      name,
+    )) ||
+  /^(?:(?:docs?|\.github)\/)?(?:readme|contributing|install|installation|development|getting[-_]started|quickstart|setup|index|usage|building)(?:\.(?:markdown|md|rst|txt))?$/i.test(
+    name,
+  );
+const isText = (name) =>
+  isDoc(name) ||
+  workflowPath(name) ||
+  workspacePath(name) ||
+  ['package.json', 'pyproject.toml', 'setup.cfg'].includes(name);
+const wanted = (name) =>
+  isText(name) ||
+  inputs.includes(name) ||
+  configPath(name) ||
+  fileMarker(name) ||
+  /^[.\w-]+\.(py|txt)$/.test(name) ||
+  ['Pipfile', 'poetry.lock', 'uv.lock'].includes(name);
+function selected(names) {
+  const sorted = names.filter(wanted).sort();
+  const standard = sorted.filter((n) => !workflowPath(n) && !workspacePath(n));
+  const workflows = sorted
+    .filter(workflowPath)
+    .sort(
+      (a, b) =>
+        Number(!/(?:ci|test|checks?|build)\.ya?ml$/.test(a)) -
+        Number(!/(?:ci|test|checks?|build)\.ya?ml$/.test(b)),
+    );
+  return [...standard, ...sorted.filter(workspacePath).slice(0, 6), ...workflows.slice(0, 6)];
+}
+function guides(files) {
+  const names = Object.keys(files)
+    .filter((n) => isDoc(n) && typeof files[n] === 'string')
+    .sort();
+  const main =
+    guideName(names) ??
+    names.find((n) => /^readme/i.test(n)) ??
+    names.find((n) => /readme/i.test(n)) ??
+    names[0];
+  return main ? [main, ...names.filter((n) => n !== main)] : [];
+}
+
+function pyMetadata(files) {
+  const metadata = {};
+  for (const key of ['pyproject.toml', 'setup.cfg']) {
+    let section = '';
+    for (const raw of (files[key] ?? '').split(/\r?\n/)) {
+      const text = raw.trim();
+      if (text.startsWith('[')) section = text;
+      if (!['[project]', '[tool.poetry]', '[metadata]', '[options]'].includes(section)) continue;
+      const pair = text.match(
+        /^(name|requires-python|python_requires)\s*=\s*["']?([A-Za-z0-9_.<>=~,* !-]{1,90})/,
+      );
+      if (pair) metadata[pair[1] === 'name' ? 'name' : 'requires'] ??= pair[2].trim();
+    }
+  }
+  return metadata;
+}
+const normalizePackage = (s) => s.toLowerCase().replace(/[-_.]+/g, '-');
+
+function pyScan(files, doc, report) {
+  const append = (line, kind, format, target) => {
+    report.steps.push({ line, file: doc, kind, format, target });
+    if (kind === 'package') report.packageChecks++;
+    else report.localChecked++;
+  };
+  const issue = (line, code, message, level = 'error') =>
+    report.findings.push({ file: doc, line, code, message, level });
+  let fence = '',
+    shell = true,
+    external = false,
+    clone = '';
+  for (const [index, raw] of files[doc].split(/\r?\n/).entries()) {
+    const line = index + 1,
+      text = raw.trim();
+    const delim = text.match(/^(\x60{3,}|~{3,})\s*(\S*)/);
+    if (!fence && /\.rst$/i.test(doc) && /^(?:~{3,}|={3,}|-{3,})$/.test(text)) {
+      external = false;
+      continue;
+    }
+    if (delim) {
+      if (!fence) {
+        fence = delim[1];
+        shell = /^(bash|zsh|sh|shell|console|terminal|powershell|cmd|shell-session|)$/i.test(
+          delim[2],
+        );
+      } else if (text.startsWith(fence)) fence = '';
+      continue;
+    }
+    if (fence && !shell) continue;
+    if (!fence && /^#/.test(text)) {
+      external = false;
+      continue;
+    }
+    if (!fence && /from the .?(?:docs?|examples?)\b.{0,4}directory/i.test(text)) external = true;
+    if (!fence && /from the project root/i.test(text)) external = false;
+    if (!fence && /\b(avoid|do not|never|deprecated)\b/i.test(text)) continue;
+    const parts =
+      !fence && text.includes('\x60')
+        ? [...text.matchAll(/\x60{1,2}([^\x60]+)\x60{1,2}/g)].map((m) => m[1])
+        : !fence && text.includes('|')
+          ? text.split('|')
+          : [text];
+    for (let cmd of parts.flatMap((p) => p.split('&&'))) {
+      cmd = cmd
+        .trim()
+        .replace(/^\([\w.-]+\)\s+/, '')
+        .replace(/^(?:[$>]\s+|(?:run|use|execute) |[-*] )/i, '')
+        .replace(/\s+#.*$/, '')
+        .trim()
+        .replace(/\s+/g, ' ');
+      if (cmd.startsWith('git clone ')) {
+        clone = cmd
+          .split('/')
+          .pop()
+          .replace(/\.git$/, '');
+        external = false;
+        continue;
+      }
+      if (/^cd /.test(cmd)) {
+        const dir = cmd.slice(3).replace(/\/$/, '');
+        const checkout = dir.match(/^path\/to\/([\w.-]+)\/checkout$/)?.[1];
+        external =
+          ![clone, report.python.name, '.', '..'].includes(dir) &&
+          !(checkout && checkout === report.python.name);
+        continue;
+      }
+      const localHelper = cmd.match(
+        /^(?:\.\/)?(scripts\/(?:install|test|setup|build|check)(?:\.sh|\.py)?)$/,
+      );
+      if (!external && localHelper && files[localHelper[1]]) {
+        append(line, 'local helper', fence ? 'block' : 'plain', localHelper[1]);
+        continue;
+      }
+      if (
+        !/^(?:py|python(?:3(?:\.\d+)?)?|pip3?|uv|poetry|pipenv|pytest|tox|nox|pdm)(?: |$)/.test(cmd)
+      )
+        continue;
+      const format = fence ? 'block' : text.includes('\x60') ? 'inline' : 'plain';
+      const skip = (reason) => report.skipped.push({ line, file: doc, format, reason });
+      const named = cmd.match(/^(?:(?:uv|poetry|pdm) add|pipenv install) [\x22\x27]?([\w.-]+)/);
+      if (
+        named &&
+        report.python.name &&
+        normalizePackage(named[1]) === normalizePackage(report.python.name)
+      ) {
+        append(line, 'package', format, report.python.name);
+        continue;
+      }
+      if (named && cmd.startsWith('pipenv install ')) {
+        skip('unconfirmed Pipenv package name');
+        continue;
+      }
+      if (external && !/pip3? install [A-Za-z]/.test(cmd)) {
+        skip('another directory');
+        continue;
+      }
+      const mod = cmd.match(/^(?:python3?|py) -m ([a-zA-Z_]\w*)(?: |$)/)?.[1];
+      const entry = mod && !/^pip3?$/.test(mod) && findModule(files, mod, true);
+      if (entry) {
+        append(line, 'module entry', format, entry);
+        continue;
+      }
+      const tool = cmd.match(
+        /^(?:(?:python3? -m|uv run|poetry run) )?(tox|pytest|nox)(?: (?:-|r(?:un)?\b|tests?\b)|$)/,
+      )?.[1];
+      const cfg = tool && toolConfig(files, tool);
+      if (
+        cfg &&
+        (fence ||
+          /^(?:\$ |>)|^(?:tox|nox|pytest)$/.test(text) ||
+          cmd.includes(' ') ||
+          /^Run /i.test(text))
+      ) {
+        append(line, 'tool settings only', format, cfg);
+        continue;
+      }
+      if (/^(?:uv|poetry) build(?: |$)/.test(cmd) && files['pyproject.toml']) {
+        append(line, 'build configuration', format, 'pyproject.toml');
+        continue;
+      }
+      const installer = cmd.match(
+        /^(?:(?:(?:py|python(?:3(?:\.\d+)?)?) -m |uv )?pip3? install|uv pip install) (.+)$/,
+      );
+      if (installer) {
+        const args = installer[1].split(' ');
+        let req = false;
+        for (let i = 0; i < args.length; i++) {
+          let name;
+          if (['-r', '--requirement'].includes(args[i])) name = args[++i];
+          else if (/^-r.+|^--requirement=/.test(args[i]))
+            name = args[i].replace(/^(?:-r|--requirement=)/, '');
+          else continue;
+          req = true;
+          name = (name ?? '').replace(/^\.\//, '');
+          if (!/^(?:requirements\/[\w.-]+\.(?:txt|in)|[\w.-]+\.txt)$/.test(name)) {
+            skip('requirements path outside supported root files');
+            continue;
+          }
+          append(line, 'requirements', format, name);
+          if (!Object.hasOwn(files, name))
+            issue(
+              line,
+              'REQUIREMENTS_MISSING',
+              'Supply ' + name + ' or correct the requirements filename.',
+            );
+        }
+        if (req) continue;
+        const target =
+          (
+            args.find((x) => /^\.(?:\[.*\])?$/.test(x)) ?? args.find((x) => !x.startsWith('-'))
+          )?.replace(/["']/g, '') ?? '';
+        if (/^\.(?:\[.*\])?$/.test(target)) {
+          append(line, 'project metadata', format);
+          if (!('pyproject.toml' in files || 'setup.py' in files))
+            issue(
+              line,
+              'PYTHON_BUILD_MISSING',
+              'Installing this folder needs pyproject.toml or setup.py.',
+            );
+        } else if (
+          report.python.name &&
+          normalizePackage(target.split(/[\[<>=!~]/)[0]) === normalizePackage(report.python.name)
+        ) {
+          append(line, 'package', format, report.python.name);
+        } else skip('external package or unconfirmed package name');
+        continue;
+      }
+      if (/^(?:uv sync|poetry install|pdm install|pipenv (?:install|sync))(?: |$)/.test(cmd)) {
+        const file = cmd.startsWith('pipenv ') ? 'Pipfile' : 'pyproject.toml';
+        append(line, 'project metadata', format, file);
+        if (!(file in files))
+          issue(line, 'PYTHON_CONFIG_MISSING', 'Check the command or supply ' + file + '.');
+        continue;
+      }
+      const script = cmd.match(/^(?:py|python(?:3(?:\.\d+)?)?) (?:\.\/)?([\w.-]+\.py)(?: |$)/);
+      if (script) {
+        const path = script[1];
+        if (Object.hasOwn(files, path)) append(line, 'Python file', format, path);
+        else {
+          skip('Python file absent or created by the tutorial');
+          if (
+            /^(?:app|main|manage|run|server)\.py$/.test(path) &&
+            !/\byour app\b/i.test(text) &&
+            !report.findings.some((f) => f.code === 'PYTHON_FILE_REVIEW' && f.file === doc)
+          )
+            issue(
+              line,
+              'PYTHON_FILE_REVIEW',
+              'Check whether ' +
+                path +
+                ' must be created first. It was absent from the selected files.',
+              'warning',
+            );
+        }
+        continue;
+      }
+      skip('Python tool, environment or module outside static checks');
+    }
+  }
+}
+
+function scan(files) {
+  const docs = guides(files);
+  const node = Object.hasOwn(files, 'package.json');
+  const python =
+    ['pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', 'Pipfile'].some((k) =>
+      Object.hasOwn(files, k),
+    ) ||
+    (!node && Object.keys(files).some((k) => k.endsWith('.py')));
+  const guide = docs[0] ?? 'README.md';
+  const report = {
+    version: '0.4.0',
+    guide,
+    documents: docs,
+    ecosystem:
+      node && python ? 'Node.js + Python' : python ? 'Python' : node ? 'Node.js' : 'Unknown',
+    steps: [],
+    skipped: [],
+    findings: [],
+    installs: [],
+    checked: 0,
+    localChecked: 0,
+    packageChecks: 0,
+    install: 'not run',
+    startup: 'not run',
+  };
+  const warn = (code, message, level = 'warning') =>
+    report.findings.push({ level, code, file: guide, line: 1, message });
+  if (!docs.length)
+    warn('README_MISSING', 'Include a README or a setup guide with the project.', 'error');
+  if (!node && !python)
+    warn(
+      'PACKAGE_MISSING',
+      'Include package.json, pyproject.toml, requirements.txt or another supported project file.',
+      'error',
+    );
+  if (!docs.length || (!node && !python)) return summarize(report);
+  if (python) report.python = pyMetadata(files);
+  const nodeWarnings = [];
+  for (const doc of docs) {
+    if (node) {
+      const one = check({ ...files, 'README.md': files[doc] });
+      for (const f of one.findings) {
+        if (f.code === 'PACKAGE_INVALID') {
+          report.findings = [f];
+          return summarize(report);
+        }
+        if (f.code === 'NO_STEPS') continue;
+        f.file = doc;
+        workspaceHint(files, f);
+        if (f.code === 'NODE_UNDOCUMENTED') {
+          nodeWarnings.push(f);
+          continue;
+        }
+        report.findings.push(f);
+      }
+      if (!report.node || report.node.type === 'missing') report.node = one.node;
+      for (const s of one.steps) report.steps.push({ ...s, file: doc });
+      for (const s of one.skipped) report.skipped.push({ ...s, file: doc });
+      report.localChecked += one.localChecked;
+      report.packageChecks += one.packageChecks;
+      for (const method of one.installs)
+        if (!report.installs.includes(method)) report.installs.push(method);
+    }
+    if (python) pyScan(files, doc, report);
+  }
+  report.checked = report.steps.length;
+  if (!report.localChecked) report.evidence = fallback(files, report);
+  if (!report.localChecked)
+    warn(
+      'NO_STEPS',
+      report.evidence
+        ? 'No local guide step matched. See the separate ' +
+            report.evidence.source +
+            ' check. Add setup instructions to the guide.'
+        : 'Could not assess local setup. Include the development guide, or check the external instructions manually.',
+    );
+  if (nodeWarnings.length === docs.length) report.findings.push(nodeWarnings[0]);
+  return summarize(report);
+}
+
+
+function parseRepo(value) {
+  const m = value
+    .trim()
+    .match(/^(?:https:\/\/github\.com\/)?([a-z0-9][a-z0-9-]{0,38})\/([a-zA-Z0-9_.-]{1,100})\/?$/i);
+  if (!m || !/[a-z0-9_-]/i.test(m[2].replace(/\.git$/i, '')))
+    throw Error(
+      'Paste the public repository home link, such as https://github.com/expressjs/express.',
+    );
+  return m[1] + '/' + m[2].replace(/\.git$/i, '');
+}
+
+async function request(url, limit, fetcher) {
+  const response = await fetcher(url, {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) {
+    if ([403, 429].includes(response.status))
+      throw Error('GitHub limited this request. Wait and retry, or select local files.');
+    if (response.status === 404)
+      throw Error('Public GitHub repository or file unavailable. Check the repository home link.');
+    throw Error('GitHub returned ' + response.status + '. Retry or select files.');
+  }
+  if (Number(response.headers.get('content-length')) > limit)
+    throw Error('A GitHub response was too large. Select local files.');
+  const reader = response.body.getReader(),
+    decoder = new TextDecoder();
+  let size = 0,
+    text = '';
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) {
+      await reader.cancel();
+      throw Error('Response exceeds the file size limit.');
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+async function github(value, fetcher = fetch) {
+  const repo = parseRepo(value);
+  const base = 'https://api.github.com/repos/' + repo;
+  const sha = JSON.parse(await request(base + '/commits/HEAD', 6 * 1024 ** 2, fetcher)).sha;
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw Error('Invalid GitHub revision.');
+  const tree = JSON.parse(
+    await request(base + '/git/trees/' + sha + '?recursive=1', 12 * 1024 ** 2, fetcher),
+  );
+  if (tree.truncated || !Array.isArray(tree.tree))
+    throw Error('Repository listing is incomplete. Scan a folder locally.');
+  const files = Object.create(null),
+    pending = [];
+  let total = 0;
+  const allowed = new Set(
+    selected(tree.tree.filter((e) => e.type === 'blob' && e.mode !== '120000').map((e) => e.path)),
+  );
+  for (const entry of tree.tree) {
+    if (!allowed.has(entry.path)) continue;
+    if (entry.type !== 'blob' || entry.mode === '120000' || !wanted(entry.path)) continue;
+    if (!isText(entry.path)) {
+      files[entry.path] = true;
+      continue;
+    }
+    total += entry.size;
+    if (entry.size > 2097152 || total > 6291456 || pending.length >= 32)
+      throw Error('Too many large documents. Select files locally.');
+    pending.push(entry.path);
+  }
+  for (let i = 0; i < pending.length; i += 4) {
+    await Promise.all(
+      pending.slice(i, i + 4).map(async (name) => {
+        files[name] = await request(
+          'https://raw.githubusercontent.com/' + repo + '/' + sha + '/' + name,
+          2097152,
+          fetcher,
+        );
+      }),
+    );
+  }
+  return { files, source: { repo, sha } };
+}
+
+function evidenceText(e) {
+  return (
+    (e.source === 'workflow' ? 'Workflow' : 'Configuration') +
+    ' check only. ' +
+    e.file +
+    (e.line ? ' line ' + e.line : '') +
+    (e.command ? ' (' + e.command + ')' : '') +
+    ' matched ' +
+    e.target +
+    '. No local guide step was verified.'
+  );
+}
+function statusText(r) {
+  return (
+    {
+      checked: 'Detected steps matched',
+      partial: 'Partial check',
+      warnings: 'Review warnings',
+      errors: 'Review errors',
+      evidence: 'Project files checked only',
+      unassessed: 'Could not assess local setup',
+      syntax: 'Syntax checked',
+    }[r.status] ?? 'Review report'
+  );
+}
+function reportText(r) {
+  return (
+    [
+      'FirstRun 0.4.0 — ' + statusText(r),
+      r.source?.repo
+        ? 'https://github.com/' +
+          r.source.repo +
+          '/tree/' +
+          r.source.sha +
+          (r.source.edited ? ' (edited copy)' : '')
+        : 'Local files',
+      'Project type: ' + r.ecosystem,
+      'Documents: ' + (r.documents.join(', ') || 'none'),
+      'Detected commands checked: ' +
+        r.checked +
+        '/' +
+        r.detected +
+        ' (' +
+        r.localChecked +
+        ' local, ' +
+        r.packageChecks +
+        ' package names)',
+      ...(r.evidence ? [evidenceText(r.evidence)] : []),
+      'Install: ' + r.install,
+      'Startup: ' + r.startup,
+      'File checks alone do not prove the application runs.',
+      ...r.findings.map(
+        (f) => f.level.toUpperCase() + '  ' + f.file + ' line ' + f.line + '  ' + f.message,
+      ),
+      ...r.steps.map(
+        (s) =>
+          'CHECKED  ' +
+          s.file +
+          ' line ' +
+          s.line +
+          '  ' +
+          (s.script || s.target || s.template || s.kind),
+      ),
+      ...r.skipped.map((s) => 'SKIPPED  ' + s.file + ' line ' + s.line + '  ' + s.reason),
+    ].join('\n') + '\n'
+  );
+}
+function badge(r) {
+  const [title, color] = {
+    checked: ['steps matched', '#057853'],
+    partial: ['partial', '#996008'],
+    warnings: ['warnings', '#996008'],
+    errors: ['errors', '#b03129'],
+    evidence: ['files only', '#996008'],
+    unassessed: ['unassessed', '#566479'],
+    syntax: ['syntax checked', '#057853'],
+  }[r.status] ?? ['unknown', '#566479'];
+  const label = r.status === 'syntax' ? 'FirstRun file' : 'FirstRun docs';
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="222" height="26" role="img" aria-label="' +
+    label +
+    ': ' +
+    title +
+    '"><title>' +
+    label +
+    ' — ' +
+    title +
+    ' (snapshot)</title><rect width="222" height="26" rx="5" fill="#192539"/><path fill="' +
+    color +
+    '" d="M103 0H217Q222 0 222 5V21Q222 26 217 26H103Z"/><g fill="white" text-anchor="middle" font-family="Verdana,sans-serif" font-size="12"><text x="51" y="17">' +
+    label +
+    '</text><text x="162" y="17">' +
+    title +
+    '</text></g></svg>'
+  );
+}
+
+const samples={"broken":{"README.md":"# Sample app\n\n## Quick start\n\n~~~bash\nnpm ci\ncp .env.example .env\nnpm start\n~~~\n","package.json":"{\n  \"name\": \"sample-app\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=22\" },\n  \"scripts\": { \"dev\": \"node app.js\" }\n}\n"},"fixed":{"README.md":"# Sample app\n\nRequires Node.js 22 or newer.\n\n~~~bash\nnpm ci\ncp .env.example .env\nnpm run dev\n~~~\n","package.json":"{\n  \"name\": \"sample-app\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=22\" },\n  \"scripts\": { \"dev\": \"node app.js\" }\n}\n",".env.example":true,"package-lock.json":true},"python":{"README.md":"# Example\n\n~~~bash\npython -m pip install -r requirements.txt\npython app.py\n~~~\n","app.py":true,"requirements.txt":true}};
+const saved=[["expressjs/express","2b40687138943154feb41dbf378b3c795db54c72",1,4,1,1,"partial",[],null,{"repo":"expressjs/express","sha":"2b40687138943154feb41dbf378b3c795db54c72","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["sahat/hackathon-starter","e62029faa925a8d0ed9d963f3029afa8aa5585c7",1,6,0,3,"partial",[],null,{"repo":"sahat/hackathon-starter","sha":"e62029faa925a8d0ed9d963f3029afa8aa5585c7","build":[],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":1,"detail":"TypeError: Cannot read properties of undefined (reading 'startsWith')"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The application expects BASE_URL and other local settings. No credentials were supplied."}],["gothinkster/node-express-realworld-example-app","30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",1,2,0,6,"partial",[],null,{"repo":"gothinkster/node-express-realworld-example-app","sha":"30b68e1e881462b2f4164ea09ab4c4f5699c7b0b","build":[],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":127,"detail":"> nx serve  sh: 1: nx: not found"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The start script calls Nx, which was absent from the production dependencies."}],["bradtraversy/node_passport_login","6545697043ad713aa1e46da214a13c952a9611ea",1,5,0,0,"checked",[],null,{"repo":"bradtraversy/node_passport_login","sha":"6545697043ad713aa1e46da214a13c952a9611ea","build":[],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":1,"detail":"Error: listen EPERM: operation not permitted 0.0.0.0:5000"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The server tried to listen on port 5000. The sandbox blocks sockets."}],["mdn/express-locallibrary-tutorial","c58e408e8634765f0e32e60dd85de9f3dd65063d",1,8,0,1,"partial",[],null,{"repo":"mdn/express-locallibrary-tutorial","sha":"c58e408e8634765f0e32e60dd85de9f3dd65063d","build":[],"profile":"","install":"passed","startup":"timed out","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":null,"detail":" (node:14) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information. (Use "}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The server process exceeded 12 seconds. No service readiness was verified."}],["heroku/node-js-getting-started","8225dc9aa2da5bf03c63b97bf7a05ca9ff3aeb37",1,2,0,0,"warnings",["NODE_UNDOCUMENTED"],null,{"repo":"heroku/node-js-getting-started","sha":"8225dc9aa2da5bf03c63b97bf7a05ca9ff3aeb37","build":[],"profile":"","install":"passed","startup":"unconfirmed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The process exited with code 0. The sandbox blocks listening sockets, so the server remains unconfirmed."}],["socketio/chat-example","07a183a618aea3e1c7f63c8d9bb1fcb78a1e99e8",1,0,0,0,"evidence",["NO_STEPS"],{"source":"configuration","file":"package.json","command":"node index.js","target":"index.js"},{"repo":"socketio/chat-example","sha":"07a183a618aea3e1c7f63c8d9bb1fcb78a1e99e8","build":[],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":1,"detail":"Error: Could not locate the bindings file. Tried:"}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The SQLite native binding was absent. Automatic installation scripts were disabled."}],["taniarascia/webpack-boilerplate","4b2fb72fc022708c27c9ff88011b9c20cce61394",1,3,0,1,"partial",[],null,{"repo":"taniarascia/webpack-boilerplate","sha":"4b2fb72fc022708c27c9ff88011b9c20cce61394","build":[],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":127,"detail":"> cross-env NODE_ENV=development webpack serve --config config/webpack.dev.js  sh: 1: cross-env: not found"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The start script needs cross-env, which was absent from the production dependencies."}],["louislam/uptime-kuma","f890e8941de7c53c782f225b5ed4012b097bd699",2,16,0,3,"partial",["NODE_VERSION_REVIEW"],null,{"repo":"louislam/uptime-kuma","sha":"f890e8941de7c53c782f225b5ed4012b097bd699","build":[],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":1,"detail":"2026-12-31T08:47:07Z [SERVER] ERROR: Error: Cannot find 'dist/index.html', did you install correctly?"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The server could not find the built frontend in dist/index.html."}],["hagopj13/node-express-boilerplate","179ae84efec61b14206d0305d941daed6c6d07f9",2,14,0,3,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"hagopj13/node-express-boilerplate","sha":"179ae84efec61b14206d0305d941daed6c6d07f9","build":[],"profile":"","install":"passed","startup":"timed out","tool":"node","mode":"app","entry":"start","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":null,"detail":"Error: connect EPERM /tmp/.pm2/interactor.sock Error: connect EPERM /tmp/.pm2/interactor.sock"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"PM2 could not connect to its local socket. The attempt timed out."}],["typicode/json-server","e1c0e35969caf72df65f6f5e394b366d3c81fca9",1,0,1,3,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/node.js.yml","line":16,"command":"pnpm run lint","target":"package.json"},{"repo":"typicode/json-server","sha":"e1c0e35969caf72df65f6f5e394b366d3c81fca9","build":[["npm","run","build"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"cli","entry":"json-server","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help. Built before installation."}],["vercel/serve","fdb65e3ab49518711d5f6019e30c0e2f0bb7aebe",2,5,1,3,"partial",[],null,{"repo":"vercel/serve","sha":"fdb65e3ab49518711d5f6019e30c0e2f0bb7aebe","build":[["npm","run","compile"]],"profile":"","install":"passed","startup":"failed","tool":"node","mode":"cli","entry":"serve","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":1,"detail":"SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_interface_addresses returned Unknown system error 1 (Unknown system error 1) code: 'ERR_SYSTEM_ERROR',"}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The help command tried to inspect network interfaces. The isolated environment blocked it. Built before installation."}],["axios/axios","e9c14fc86c19d0ae803f6b4f0cb318e6c94b1787",3,16,4,6,"partial",[],null,{"repo":"axios/axios","sha":"e9c14fc86c19d0ae803f6b4f0cb318e6c94b1787","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["fastify/fastify","cacaf30e2d2b7e476baa06760ccf9aea4cd1d49a",5,1,3,7,"partial",[],null,{"repo":"fastify/fastify","sha":"cacaf30e2d2b7e476baa06760ccf9aea4cd1d49a","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["juliangarnier/anime","271ec6787976305647d63cb4d406a8b3ca4fe447",2,15,0,1,"partial",[],null,{"repo":"juliangarnier/anime","sha":"271ec6787976305647d63cb4d406a8b3ca4fe447","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["hakimel/reveal.js","e240e175232fa2de660a02bc0d7bf5f655b159bb",2,0,0,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/test.yml","line":29,"command":"npm test","target":"package.json"},{"repo":"hakimel/reveal.js","sha":"e240e175232fa2de660a02bc0d7bf5f655b159bb","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["chartjs/Chart.js","1c935269fb6950c500804d2539eb3ad5ea26343c",4,40,1,8,"partial",[],null,{"repo":"chartjs/Chart.js","sha":"1c935269fb6950c500804d2539eb3ad5ea26343c","build":[["./node_modules/.bin/rollup","-c"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Built before installation."}],["iamkun/dayjs","64ab52953f8146a8d45f6cff90b0e3fe4e2a0111",8,2,1,0,"checked",[],null,{"repo":"iamkun/dayjs","sha":"64ab52953f8146a8d45f6cff90b0e3fe4e2a0111","build":[["./node_modules/.bin/cross-env","BABEL_ENV=build","node","build"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Built before installation."}],["markedjs/marked","91c6660ed7171f2170a164c160dc848feb71411a",3,11,4,1,"partial",[],null,{"repo":"markedjs/marked","sha":"91c6660ed7171f2170a164c160dc848feb71411a","build":[["npm","run","build:esbuild"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"cli","entry":"marked","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed command opened with --help. Built before installation."}],["prettier/prettier","395fd1869d7207d88155f2176247fb44aced48e1",4,7,0,49,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"prettier/prettier","sha":"395fd1869d7207d88155f2176247fb44aced48e1","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"cli","entry":"prettier","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed command opened with --help."}],["lodash/lodash","2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8",3,5,1,1,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"lodash/lodash","sha":"2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["chalk/chalk","96a79b9fd859b1d0b9e2d2a6ea53803262f22a7f",2,0,1,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/main.yml","line":21,"command":"npm test","target":"package.json"},{"repo":"chalk/chalk","sha":"96a79b9fd859b1d0b9e2d2a6ea53803262f22a7f","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["sindresorhus/ora","413994cb92cc3e895203ac02dae7aa7b75c01e76",1,0,1,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/main.yml","line":21,"command":"npm test","target":"package.json"},{"repo":"sindresorhus/ora","sha":"413994cb92cc3e895203ac02dae7aa7b75c01e76","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["yargs/yargs","3f99b828f79b0e3a75acc9be0ce9eac571e6e363",2,0,1,2,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/ci.yaml","line":23,"command":"npm ci --engine-strict","target":"package-lock.json"},{"repo":"yargs/yargs","sha":"3f99b828f79b0e3a75acc9be0ce9eac571e6e363","build":[["npm","run","compile"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Built before installation."}],["tj/commander.js","6d7d1143f1a681dae2116f216cf255212a6208f8",2,2,1,11,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"tj/commander.js","sha":"6d7d1143f1a681dae2116f216cf255212a6208f8","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["expressjs/generator","a1f384101a59cbade670e09b4d6f267c0759e9f1",1,0,1,4,"evidence",["DIRECTORY_CHANGED","NO_STEPS"],{"source":"workflow","file":".github/workflows/ci.yml","line":141,"command":"npm run test-ci","target":"package.json"},{"repo":"expressjs/generator","sha":"a1f384101a59cbade670e09b4d6f267c0759e9f1","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"cli","entry":"express","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["koajs/koa","573597e51e5b7af56bcc3b3fde376bd10e96b81d",2,10,1,3,"partial",[],null,{"repo":"koajs/koa","sha":"573597e51e5b7af56bcc3b3fde376bd10e96b81d","build":[["npm","run","build"],["npm","run","postbuild"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Built before installation."}],["expressjs/cors","5317ebe670db2aaebc1d496eb5d33493deefb3ed",1,0,1,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/ci.yml","line":193,"command":"npm run test-ci","target":"package.json"},{"repo":"expressjs/cors","sha":"5317ebe670db2aaebc1d496eb5d33493deefb3ed","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["expressjs/morgan","b1272e70812dbc504321eeb5a43d14b0822c150d",1,0,1,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/ci.yml","line":219,"command":"npm run test-ci","target":"package.json"},{"repo":"expressjs/morgan","sha":"b1272e70812dbc504321eeb5a43d14b0822c150d","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["helmetjs/helmet","6a011e7678f6e9f373b0057c57d8f4be880a87a9",2,0,0,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/nodejs.yml","line":36,"command":"npm ci","target":"package-lock.json"},{"repo":"helmetjs/helmet","sha":"6a011e7678f6e9f373b0057c57d8f4be880a87a9","build":[],"profile":"tsx","install":"passed","startup":"passed","tool":"node","mode":"file","entry":"index.ts","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"Installed with npm ci and loaded the TypeScript source with tsx."}],["expressjs/body-parser","3767560e6de1fa7f981590545d4b1190890f5391",1,0,1,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/ci.yml","line":33,"command":"npm run lint","target":"package.json"},{"repo":"expressjs/body-parser","sha":"3767560e6de1fa7f981590545d4b1190890f5391","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["expressjs/session","6f32312b6fcec056db7566e8d4f56cf8c1df87f3",1,0,1,3,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/ci.yml","line":33,"command":"npm run lint","target":"package.json"},{"repo":"expressjs/session","sha":"6f32312b6fcec056db7566e8d4f56cf8c1df87f3","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["motdotla/dotenv","4c5450405612e4368e0d46d44da01942cf22a707",2,4,4,10,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"motdotla/dotenv","sha":"4c5450405612e4368e0d46d44da01942cf22a707","build":[["npm","run","build"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Built before installation."}],["remy/nodemon","0285b6a830a13b4b9b10e26a5c44e6dad31340c3",2,0,2,4,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/node.js.yml","line":28,"command":"npm ci","target":"package-lock.json"},{"repo":"remy/nodemon","sha":"0285b6a830a13b4b9b10e26a5c44e6dad31340c3","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"cli","entry":"nodemon","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["node-fetch/node-fetch","8b3320d2a7c07bce4afc6b2bf6c3bbddda85b01f",2,2,2,1,"partial",[],null,{"repo":"node-fetch/node-fetch","sha":"8b3320d2a7c07bce4afc6b2bf6c3bbddda85b01f","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["jquense/yup","ff31eee8a2b10c938bb3a22544d9e33957a8cf01",1,0,0,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/ci.yml","line":19,"command":"yarn test","target":"package.json"},{"repo":"jquense/yup","sha":"ff31eee8a2b10c938bb3a22544d9e33957a8cf01","build":[["./node_modules/.bin/tsc","--emitDeclarationOnly","-p",".","--outDir","dts"],["./node_modules/.bin/rollup","-c","rollup.config.js"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Built before installation."}],["date-fns/date-fns","a9739fb3e5384a810e90d7376446f6d84ecc5029",2,2,0,9,"partial",["WORKSPACE_REVIEW","DIRECTORY_CHANGED"],null,{"repo":"date-fns/date-fns","sha":"a9739fb3e5384a810e90d7376446f6d84ecc5029","build":[],"profile":"ts-loader","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"subdirectory":"pkgs/core","previouslyUnassessed":false,"note":"Installed the core package from pkgs/core and used a TypeScript loader for its declared entry."}],["sindresorhus/got","4167819633e1f340d1279e35a9996676dcbbc35f",1,0,1,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/main.yml","line":26,"command":"npm run test","target":"package.json"},{"repo":"sindresorhus/got","sha":"4167819633e1f340d1279e35a9996676dcbbc35f","build":[["npm","run","build"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Built before installation."}],["pinojs/pino","4a3746efaa3d36c9fcc64d5cb47edbba69dce9a7",2,0,2,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/bench.yml","line":32,"command":"npm i --ignore-scripts","target":"package.json"},{"repo":"pinojs/pino","sha":"4a3746efaa3d36c9fcc64d5cb47edbba69dce9a7","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["winstonjs/winston","ff0b79de8562bb322c390fbc82fe71c11f373428",2,4,2,4,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"winstonjs/winston","sha":"ff0b79de8562bb322c390fbc82fe71c11f373428","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["uuidjs/uuid","4337511b5539394296d45d1ce3e07daa51ce968a",2,5,1,2,"partial",[],null,{"repo":"uuidjs/uuid","sha":"4337511b5539394296d45d1ce3e07daa51ce968a","build":[["npm","run","build","--","--no-pack"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"cli","entry":"uuid","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed command opened with --help. Built before installation."}],["ai/nanoid","194748e3074ecf4252bde95afabf28141b83aade",1,0,1,4,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/benchmark.yml","line":24,"command":"pnpm install --ignore-scripts","target":"package.json"},{"repo":"ai/nanoid","sha":"194748e3074ecf4252bde95afabf28141b83aade","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["jashkenas/underscore","6b47c22d0271cc166391de342a71b024a609a48c",2,5,0,7,"partial",[],null,{"repo":"jashkenas/underscore","sha":"6b47c22d0271cc166391de342a71b024a609a48c","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["jashkenas/backbone","79ce81ea7c55ab440fc201c964fe44706e5c57ac",2,0,0,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/tests.yml","line":31,"command":"npm ci","target":"package-lock.json"},{"repo":"jashkenas/backbone","sha":"79ce81ea7c55ab440fc201c964fe44706e5c57ac","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["jquery/jquery","1bb74a971d615351d3b9af62ef8a0f0e4b1a6286",2,27,0,5,"partial",["DIRECTORY_CHANGED"],null,{"repo":"jquery/jquery","sha":"1bb74a971d615351d3b9af62ef8a0f0e4b1a6286","build":[["npm","run","build","--","--version","4.1.0"]],"profile":"archive-date","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"Built using the archive date and package version. Loaded jQuery with a simulated document in jsdom. Built before installation."}],["moment/moment","c2a703a4d84aa57ee2722ff8fb4a8016279fb3c4",2,15,1,1,"partial",["NODE_UNDOCUMENTED"],null,{"repo":"moment/moment","sha":"c2a703a4d84aa57ee2722ff8fb4a8016279fb3c4","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["isaacs/node-glob","ac0c63f8803609e4cce4580815f87fa94d09ecae",2,11,1,1,"partial",[],null,{"repo":"isaacs/node-glob","sha":"ac0c63f8803609e4cce4580815f87fa94d09ecae","build":[["npm","run","build"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Built before installation."}],["npm/node-semver","10745038c12c6f98e0079b3f28365f28bf74f8e2",2,2,1,0,"warnings",["NODE_UNDOCUMENTED"],null,{"repo":"npm/node-semver","sha":"10745038c12c6f98e0079b3f28365f28bf74f8e2","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["highlightjs/highlight.js","5928b0971a17a11f435604ead10b3af3dc3d5cd6",3,10,2,4,"partial",[],null,{"repo":"highlightjs/highlight.js","sha":"5928b0971a17a11f435604ead10b3af3dc3d5cd6","build":[["npm","run","build"]],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"installDirectory":"build/esm","previouslyUnassessed":false,"note":"Installed and imported the generated build/esm package. Built before installation."}],["expressjs/cookie-parser","1f2a3a2037c4efe01605e064e7cc326008be7287",1,0,1,0,"evidence",["NO_STEPS","NODE_UNDOCUMENTED"],{"source":"workflow","file":".github/workflows/ci.yml","line":195,"command":"npm run test-ci","target":"package.json"},{"repo":"expressjs/cookie-parser","sha":"1f2a3a2037c4efe01605e064e7cc326008be7287","build":[],"profile":"","install":"passed","startup":"passed","tool":"node","mode":"import","entry":"package","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["psf/requests","c184a0aa7339f34552864ca8adcd1b9b5191e9ea",6,1,3,1,"partial",[],null,{"repo":"psf/requests","sha":"c184a0aa7339f34552864ca8adcd1b9b5191e9ea","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"requests","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pallets/flask","49943b5a94413a530761350f04e896f76e8d620e",5,1,1,3,"partial",[],null,{"repo":"pallets/flask","sha":"49943b5a94413a530761350f04e896f76e8d620e","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"flask","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["pallets/click","fb0a8e1a6283e5267478120a6cc0a01909fff3b0",4,4,2,1,"partial",[],null,{"repo":"pallets/click","sha":"fb0a8e1a6283e5267478120a6cc0a01909fff3b0","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"click","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pallets/jinja","b09c8735acaa4c2672efd24a254c417c161c0ded",2,0,0,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/publish.yaml","line":18,"command":"uv build","target":"pyproject.toml"},{"repo":"pallets/jinja","sha":"b09c8735acaa4c2672efd24a254c417c161c0ded","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"jinja2","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pallets/werkzeug","8c997aa1b7b7ebdf837be46896f26e1ac5d57ef9",4,0,1,3,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/publish.yaml","line":26,"command":"uv build","target":"pyproject.toml"},{"repo":"pallets/werkzeug","sha":"8c997aa1b7b7ebdf837be46896f26e1ac5d57ef9","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"werkzeug","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pallets/itsdangerous","672971d66a2ef9f85151e53283113f33d642dabd",2,0,1,1,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/publish.yaml","line":18,"command":"uv build","target":"pyproject.toml"},{"repo":"pallets/itsdangerous","sha":"672971d66a2ef9f85151e53283113f33d642dabd","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"itsdangerous","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pallets/markupsafe","4e111271b1494995708a9e878a10829b5e10c7ba",2,0,1,1,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/publish.yaml","line":25,"command":"uv build --sdist","target":"pyproject.toml"},{"repo":"pallets/markupsafe","sha":"4e111271b1494995708a9e878a10829b5e10c7ba","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"markupsafe","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pallets/quart","f60ff61dfa6011e2a43e3693256d737ffae6cfba",5,5,3,7,"errors",["REQUIREMENTS_MISSING"],null,{"repo":"pallets/quart","sha":"f60ff61dfa6011e2a43e3693256d737ffae6cfba","build":[],"profile":"py313","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"quart","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"Used Python 3.13. The contributor guide references a missing requirements/dev.txt file."}],["encode/httpx","e347fb5e93b91f7cf63a575f595f33db8d90fe20",5,10,9,7,"partial",[],null,{"repo":"encode/httpx","sha":"e347fb5e93b91f7cf63a575f595f33db8d90fe20","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"httpx","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["encode/starlette","a82d6354056b4a4e6454d95868677077b7fbb60d",3,5,4,4,"partial",[],null,{"repo":"encode/starlette","sha":"a82d6354056b4a4e6454d95868677077b7fbb60d","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"starlette","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["encode/uvicorn","2a9369d442e16d565f51f70d3520dfd7cfcbc87b",4,5,8,6,"partial",[],null,{"repo":"encode/uvicorn","sha":"2a9369d442e16d565f51f70d3520dfd7cfcbc87b","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"uvicorn","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["fastapi/fastapi","0a3e1fb457630be2825290c25cb681d915560c32",2,0,5,5,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/build-docs.yml","line":62,"command":"uv sync --locked --no-dev --group docs","target":"uv.lock"},{"repo":"fastapi/fastapi","sha":"0a3e1fb457630be2825290c25cb681d915560c32","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"fastapi","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["fastapi/typer","df43d462110b7ae60c85fa1f9012e3ff14b498a2",3,0,2,28,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/build-docs.yml","line":67,"command":"uv sync --locked --no-dev --group docs","target":"uv.lock"},{"repo":"fastapi/typer","sha":"df43d462110b7ae60c85fa1f9012e3ff14b498a2","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"typer","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pydantic/pydantic","46d5cfee040fbf054d1cf761dc834b7c70bcdfbb",4,1,10,7,"partial",[],null,{"repo":"pydantic/pydantic","sha":"46d5cfee040fbf054d1cf761dc834b7c70bcdfbb","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"pydantic","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pydantic/pydantic-settings","533010f0509559a6d4bc44ea72f721e69e23f77b",2,0,2,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/ci.yml","line":30,"command":"uv sync --group linting --all-extras","target":"pyproject.toml"},{"repo":"pydantic/pydantic-settings","sha":"533010f0509559a6d4bc44ea72f721e69e23f77b","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"pydantic_settings","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["python-poetry/poetry","1f82b0cfe5e50b3e8a79458ccbac9df67b82a76c",2,3,0,6,"partial",[],null,{"repo":"python-poetry/poetry","sha":"1f82b0cfe5e50b3e8a79458ccbac9df67b82a76c","build":[],"profile":"offline-core","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"poetry","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"Alternate installation. Used released poetry-core in place of the Git dependency. The original Git dependency was not verified."}],["psf/black","25038c7b9c4febfc3a9236d4b90f083bebcf3cc2",4,2,4,1,"partial",[],null,{"repo":"psf/black","sha":"25038c7b9c4febfc3a9236d4b90f083bebcf3cc2","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"black","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["pytest-dev/pytest","653e9c293291b41b9681f814cdfd15bae43b9cfa",4,16,3,33,"partial",[],null,{"repo":"pytest-dev/pytest","sha":"653e9c293291b41b9681f814cdfd15bae43b9cfa","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"pytest","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":false,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["pytest-dev/pytest-cov","a8cb1260170754f2aff9022cfd252c488098e813",5,7,1,6,"partial",[],null,{"repo":"pytest-dev/pytest-cov","sha":"a8cb1260170754f2aff9022cfd252c488098e813","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"pytest_cov","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["pytest-dev/pytest-asyncio","1e5b49b99e5b6bdbf9c37739f1777884b6d22a73",4,0,1,3,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/main.yml","line":40,"command":"tox run -e build","target":"tox.ini"},{"repo":"pytest-dev/pytest-asyncio","sha":"1e5b49b99e5b6bdbf9c37739f1777884b6d22a73","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"pytest_asyncio","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."}],["tox-dev/tox","9b921f9cf49d0760f2b0281d2c639dd11ae9b79d",6,20,2,30,"partial",[],null,{"repo":"tox-dev/tox","sha":"9b921f9cf49d0760f2b0281d2c639dd11ae9b79d","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"tox","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["python-trio/trio","793f2671244b31ceec3c9159dba9545c275e493c",3,2,0,7,"partial",[],null,{"repo":"python-trio/trio","sha":"793f2671244b31ceec3c9159dba9545c275e493c","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"trio","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["agronholm/anyio","4078afb6268031c0268f32108a97a99c3265ff73",3,2,0,0,"checked",[],null,{"repo":"agronholm/anyio","sha":"4078afb6268031c0268f32108a97a99c3265ff73","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"anyio","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."}],["urllib3/urllib3","ab27bad433786d7b233cbd58d27bd9e20efd1914",3,8,2,17,"partial",[],null,{"repo":"urllib3/urllib3","sha":"ab27bad433786d7b233cbd58d27bd9e20efd1914","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"urllib3","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."}],["aio-libs/aiohttp","2413791790e00e00c539325eb82c4cc628d4c3f5",4,1,2,8,"partial",[],null,{"repo":"aio-libs/aiohttp","sha":"2413791790e00e00c539325eb82c4cc628d4c3f5","build":[],"profile":"no-extensions","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"aiohttp","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"Used the supported pure Python build without optional compiled extensions."}],["boto/boto3","6b608a2fd11662a5df586d513f8526255a156236",4,7,0,14,"partial",[],null,{"repo":"boto/boto3","sha":"6b608a2fd11662a5df586d513f8526255a156236","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"boto3","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["jazzband/pip-tools","882ff3fd282f8a0c12791880d9d47007956f3cfb",4,3,1,13,"partial",[],null,{"repo":"jazzband/pip-tools","sha":"882ff3fd282f8a0c12791880d9d47007956f3cfb","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"piptools","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."}],["pypa/pip","a7ab6dae11d126342e0ec2e4e51837636d70d719",9,11,0,19,"partial",[],null,{"repo":"pypa/pip","sha":"a7ab6dae11d126342e0ec2e4e51837636d70d719","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"pip","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["pypa/build","d32859f0a174b6911526441fa5ebf541551868b8",4,4,4,16,"partial",[],null,{"repo":"pypa/build","sha":"d32859f0a174b6911526441fa5ebf541551868b8","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"build","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pypa/wheel","f5ccd6db79dd9f1de9497ddb72bc022583a5c51c",4,4,0,3,"partial",[],null,{"repo":"pypa/wheel","sha":"f5ccd6db79dd9f1de9497ddb72bc022583a5c51c","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"wheel","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed command opened with --help."}],["pypa/virtualenv","63129fe2c1a9afa0d84cca0aa991a803ff9d19ce",5,18,1,19,"partial",[],null,{"repo":"pypa/virtualenv","sha":"63129fe2c1a9afa0d84cca0aa991a803ff9d19ce","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"virtualenv","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["pypa/packaging","2903858e691f5e135cd4b95c2f7667b942da90ae",4,8,2,25,"partial",[],null,{"repo":"pypa/packaging","sha":"2903858e691f5e135cd4b95c2f7667b942da90ae","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"packaging","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pypa/sampleproject","621e4974ca25ce531773def586ba3ed8e736b3fc",1,0,0,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/test.yml","line":27,"command":"python -m nox -s lint","target":"noxfile.py"},{"repo":"pypa/sampleproject","sha":"621e4974ca25ce531773def586ba3ed8e736b3fc","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"sample","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["pypa/twine","ecad921d4a44091bf01d5b9ec8833d51bfdf58eb",3,1,1,22,"partial",[],null,{"repo":"pypa/twine","sha":"ecad921d4a44091bf01d5b9ec8833d51bfdf58eb","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"twine","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["pypa/pipx","0804e40807c333b5fac3a3432747054ae26eed91",4,9,0,13,"partial",[],null,{"repo":"pypa/pipx","sha":"0804e40807c333b5fac3a3432747054ae26eed91","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"pipx","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":false,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["pypa/setuptools","049ae8e3083514378aedb352a2017fbc306bd126",4,8,1,19,"partial",[],null,{"repo":"pypa/setuptools","sha":"049ae8e3083514378aedb352a2017fbc306bd126","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"setuptools","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["Textualize/rich","7d1483398facc2a90e7dd247cf5a355980fb2d97",2,3,1,7,"partial",[],null,{"repo":"Textualize/rich","sha":"7d1483398facc2a90e7dd247cf5a355980fb2d97","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"rich","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["Textualize/textual","f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",4,4,3,3,"partial",[],null,{"repo":"Textualize/textual","sha":"f69e7d783f28bea326823a6a8d03ac7c2f4e6a18","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"textual","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["tqdm/tqdm","58cfdc637a73d96aa9b0869438727e6eb1e47585",2,2,1,6,"partial",[],null,{"repo":"tqdm/tqdm","sha":"58cfdc637a73d96aa9b0869438727e6eb1e47585","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"tqdm","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["python-attrs/attrs","23fde017483ad355062e9d82f133db71064b03d0",3,10,0,0,"checked",[],null,{"repo":"python-attrs/attrs","sha":"23fde017483ad355062e9d82f133db71064b03d0","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"attrs","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."}],["henriquebastos/python-decouple","0573e6f96637f08fb4cb85e0552f0622d36827d4",1,2,0,2,"partial",[],null,{"repo":"henriquebastos/python-decouple","sha":"0573e6f96637f08fb4cb85e0552f0622d36827d4","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"decouple","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}],["theskumar/python-dotenv","3343253353f8a1a3acef6b2563c8f9a5d3206a4c",2,6,2,5,"partial",[],null,{"repo":"theskumar/python-dotenv","sha":"3343253353f8a1a3acef6b2563c8f9a5d3206a4c","build":[],"profile":"extras-cli","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"dotenv","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"Installed the optional CLI dependencies."}],["python-humanize/humanize","5455ef847853c62582bcb03092e85b042ab45ad8",3,6,1,3,"partial",[],null,{"repo":"python-humanize/humanize","sha":"5455ef847853c62582bcb03092e85b042ab45ad8","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"humanize","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":false,"note":"The installed library loaded successfully. Version metadata used the archive commit because Git tags were absent."}],["python-babel/babel","0e03dd244135d84927626faa1f4f7a13ff69b84d",5,3,1,1,"partial",[],null,{"repo":"python-babel/babel","sha":"0e03dd244135d84927626faa1f4f7a13ff69b84d","build":[],"profile":"import-cldr","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"babel","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"Generated locale data from both checksum-verified CLDR 49 archives before installation."}],["PyCQA/flake8","7773f57fbe72d55f0bc32908ed4b81c34b8d3a29",3,3,0,2,"partial",[],null,{"repo":"PyCQA/flake8","sha":"7773f57fbe72d55f0bc32908ed4b81c34b8d3a29","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"flake8","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["PyCQA/isort","96ddb65c1e2f80d653056a944a3d69e28bcb28a4",4,2,5,1,"partial",[],null,{"repo":"PyCQA/isort","sha":"96ddb65c1e2f80d653056a944a3d69e28bcb28a4","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"isort","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":true,"previouslyUnassessed":true,"note":"The installed command opened with --help. Version metadata used the archive commit because Git tags were absent."}],["PyCQA/pycodestyle","b157cc3b7e73870a87d59151001b9687395c73a2",3,4,2,8,"partial",[],null,{"repo":"PyCQA/pycodestyle","sha":"b157cc3b7e73870a87d59151001b9687395c73a2","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"pycodestyle","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed command opened with --help."}],["PyCQA/mccabe","7f9921b7c4eef88d3926b94d8b52f732255833db",1,1,0,4,"partial",[],null,{"repo":"PyCQA/mccabe","sha":"7f9921b7c4eef88d3926b94d8b52f732255833db","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"mccabe","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed library loaded successfully."}],["pylint-dev/pylint","99647994e72f32e1808a007d8986e73afccc009c",3,0,2,0,"evidence",["NO_STEPS"],{"source":"workflow","file":".github/workflows/checks.yaml","line":118,"command":"pip install . --no-deps","target":"pyproject.toml"},{"repo":"pylint-dev/pylint","sha":"99647994e72f32e1808a007d8986e73afccc009c","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"cli","entry":"pylint","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":true,"note":"The installed command opened with --help."}],["pygments/pygments","20a546bcd3567d637bac057203fc156a9e5823a6",5,6,1,1,"partial",[],null,{"repo":"pygments/pygments","sha":"20a546bcd3567d637bac057203fc156a9e5823a6","build":[],"profile":"","install":"passed","startup":"passed","tool":"python","mode":"import","entry":"pygments","isolation":"Bubblewrap, offline","stages":[{"exit":0},{"exit":0}],"snapshotVersion":false,"previouslyUnassessed":false,"note":"The installed library loaded successfully."}]];
+const el=id=>document.getElementById(id);
+const editor=el('edit');
+let active,files,report,origin,edited,requestID=0;
+function part(parent,tag,text,cls=''){
+ const child=document.createElement(tag);
+ child.textContent=text;child.className=cls;parent.append(child);return child;
+}
+function note(text,bad=false){el('notice').textContent=text;el('notice').className=bad?'bad':'';}
+function jump(){el('analysis').scrollIntoView({block:'start'});}
+function render(){
+ report=scan(files);
+ if(origin)report.source={...origin,edited};
+ el('source').textContent=(origin?origin.repo+' · '+origin.sha.slice(0,7):report.ecosystem)+(edited?' · edited':'');
+ for(const key of ['findings','scope','stats','details'])el(key).replaceChildren();
+ const n=report.findings.filter(f=>f.level==='error').length,w=report.findings.length-n;
+ part(el('stats'),'span',report.checked+' checked');
+ part(el('stats'),'span',n+' error'+(n===1?'':'s'),n?'error code':'ok');
+ part(el('stats'),'span',w+' warning'+(w===1?'':'s'),w?'warning':'ok');
+ const box=part(el('scope'),'div','','item');
+ part(box,'strong',statusText(report),n?'error code':report.status==='checked'?'ok':'warning');
+ part(box,'p',report.documents.length+(report.documents.length===1?' guide':' guides')+' read · '+report.localChecked+(report.localChecked===1?' local step':' local steps')+' checked · '+report.packageChecks+(report.packageChecks===1?' package name':' package names')+' checked · '+report.skipped.length+' skipped');
+ if(report.evidence)part(box,'p',evidenceText(report.evidence));
+ if(report.node?.comparison)part(box,'p',report.node.comparison);
+ const titles={WORKSPACE_REVIEW:'Specify the project folder',NO_STEPS:'No local steps to check',LOCK_MISSING:'Missing lockfile',TEMPLATE_MISSING:'Missing settings example',SCRIPT_MISSING:'Unknown command',NODE_UNDOCUMENTED:'Missing Node.js version',README_MISSING:'Missing setup guide',PACKAGE_MISSING:'Missing project files',PACKAGE_INVALID:'Invalid package.json',NODE_VERSION_REVIEW:'Check the Node.js version',DIRECTORY_CHANGED:'Different folder',MANAGER_MISMATCH:'Check the package manager',REQUIREMENTS_MISSING:'Missing requirements file',PYTHON_FILE_REVIEW:'Check the Python filename',PYTHON_CONFIG_MISSING:'Missing Python settings',PYTHON_BUILD_MISSING:'Missing Python build settings'};
+ for(const f of report.findings.slice(0,60)){
+  const item=part(el('findings'),'div','','item'),row=part(item,'div','','row');
+  part(row,'span',titles[f.code]||f.code,'code '+f.level);
+  part(row,'span',f.file+(f.line>1?' · Line '+f.line:''),'kicker');
+  part(item,'p',f.message);
+ }
+ const more=part(el('details'),'details','','item');
+ part(more,'summary','Show files and command details');
+ for(const doc of report.documents){
+  part(more,'strong',doc);
+  const rows=[...report.steps,...report.skipped].filter(s=>s.file===doc).sort((a,b)=>a.line-b.line);
+  for(const s of rows.slice(0,100))part(more,'p','Line '+s.line+' · '+(s.reason?'Skipped — '+s.reason:'Checked '+(s.script||s.target||s.template||s.kind)));
+  if(!rows.length)part(more,'p','No recognized commands.');
+ }
+ if(report.detected>100||report.findings.length>60)part(more,'p','Save the report to see every result.');
+ el('answer').textContent='';
+}
+function select(name){active=name;el('path').value=name;editor.value=files[name]??'';}
+function changed(){
+ edited=true;for(const key of Object.keys(samples))el(key).setAttribute('aria-pressed','false');render();
+}
+function loadProject(data,sample,source){
+ requestID++;el('scanbtn').disabled=false;el('scanbtn').textContent='Scan GitHub';
+ files={...data};origin=source;edited=false;
+ for(const key of Object.keys(samples))el(key).setAttribute('aria-pressed',String(sample===key));
+ const names=[...guides(files),...Object.keys(files).filter(k=>!isDoc(k)&&isText(k))];
+ if(!names.length)names.push('README.md');
+ el('path').replaceChildren();
+ for(const name of names)part(el('path'),'option',name).value=name;
+ select(names[0]);el('flags').replaceChildren();
+ const others=Object.keys(files).filter(k=>files[k]===true);
+ const choices=files['package.json']!==undefined?inputs.slice(2):['requirements.txt','app.py','main.py','setup.py','Pipfile'];
+ for(const name of new Set([...choices,...others])){
+   const label=part(el('flags'),'label',''),input=part(label,'input','');
+   input.type='checkbox';input.checked=!!files[name];label.append(name);
+   input.onchange=()=>{if(input.checked)files[name]=true;else delete files[name];changed()};
+ }
+ el('cmd').value='';el('cmd').placeholder=files['package.json']!==undefined?'npm run dev':'python app.py';
+ note(source?'Loaded '+source.repo+'. Editing changes this copy only.':'GitHub scans need internet. Local files and examples stay on your device.');
+ render();
+}
+for(const k of Object.keys(samples))el(k).onclick=()=>loadProject(samples[k],k);
+el('jump').onclick=jump;
+el('path').onchange=()=>select(el('path').value);
+editor.oninput=()=>{files[active]=editor.value;changed()};
+el('repoform').onsubmit=async e=>{
+ e.preventDefault();
+ const id=++requestID;
+ el('scanbtn').disabled=true;el('scanbtn').textContent='Reading…';note('Reading the public GitHub repository. Previous results remain below.');
+ try{
+  const result=await github(el('url').value);
+  if(id!==requestID)return;
+  loadProject(result.files,null,result.source);
+  if(window.innerWidth<=780)jump();
+ }catch(err){if(id===requestID)note(err.message+' Previous results are unchanged. Try Select files if the browser blocks GitHub.',true);}
+ finally{if(id===requestID){el('scanbtn').disabled=false;el('scanbtn').textContent='Scan GitHub';}}
+};
+el('try').onsubmit=e=>{
+ e.preventDefault();
+ const value=el('cmd').value.trim();
+ const isolated=Object.fromEntries(Object.entries(files).filter(([k])=>!isDoc(k)));
+ const r=scan({...isolated,'README.md':'~~~sh\n'+value+'\n~~~'});
+ const finding=r.findings.find(f=>f.level==='error'||f.line===2);
+ el('answer').textContent=finding?finding.message:r.localChecked?'Matched the selected project files. Nothing was executed.':r.packageChecks?'Package name matched.':'Could not check that command against these files.';
+ el('answer').className=finding||!r.checked?'warning':'ok';
+};
+el('upload').onclick=()=>el('picker').click();
+el('picker').onchange=async e=>{
+ const all=Array.from(e.target.files);e.target.value='';
+ if(!all.length)return;
+ const data=Object.create(null);
+ let total=0;
+ try{
+  for(const file of all){
+   const name=file.name;
+   if(!wanted(name))continue;
+   if(Object.hasOwn(data,name))throw Error('Choose files from a single project.');
+   if(isText(name)){
+    total+=file.size;
+    if(file.size>2097152||total>6291456)throw Error('Choose files under 2 MiB each and 6 MiB combined.');
+    data[name]=await file.text();
+   }else data[name]=true;
+  }
+  if(!Object.keys(data).length)throw Error('Select a setup guide and project settings together.');
+  loadProject(data);
+ }catch(err){note(err.message,true);}
+};
+function save(name,text,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+el('save').onclick=()=>save('firstrun-report.txt',reportText(report),'text/plain');
+el('export').onclick=()=>save('firstrun-report.json',JSON.stringify(report,null,2),'application/json');
+el('badge').onclick=()=>save('firstrun.svg',badge(report),'image/svg+xml');
+el('selftest').onclick=()=>{
+ const bad=scan(samples.broken),good=scan(samples.fixed),py=scan(samples.python);
+ const checks=[bad.findings.some(f=>f.code==='SCRIPT_MISSING'),good.status==='checked'&&good.localChecked===3,py.status==='checked'&&py.localChecked===2];
+ const passed=checks.filter(Boolean).length;
+ el('quick').className=passed===3?'done':'';
+ el('testresult').textContent=passed===3?'3 of 3 passed. FirstRun found the missing command, recognized the fix and checked the Python example.':'Only '+passed+' of 3 passed. Please send a screenshot.';
+};
+function filterSaved(){
+ el('repos').replaceChildren();
+ let first=-1,total=0,passed=0;
+ for(const [i,row] of saved.entries()){
+   if(el('previous').checked&&!row[9].previouslyUnassessed)continue;
+   if(first<0)first=i;
+   total++;if(row[9].startup==='passed')passed++;
+   part(el('repos'),'option',(i+1)+'. '+row[0]).value=String(i);
+ }
+ el('counts').textContent=passed+' of '+total+' startup checks passed. Libraries were imported and command-line tools were opened with --help. No server was confirmed ready.';
+ showSaved(first);
+}
+el('previous').onchange=filterSaved;
+function showSaved(i){
+ const [repo,sha,docs,local,names,skipped,state,codes,evidence,run]=saved[i];
+ const card=el('runstatus');card.replaceChildren();
+ const modes={cli:'Command help',app:'App startup',import:'Library import',file:'Source file'};
+ part(card,'strong','Installation '+run.install+' · '+modes[run.mode]+' '+run.startup,run.startup==='passed'?'ok':'warning');
+ part(card,'p',run.note);
+ if(evidence)part(card,'p',evidenceText(evidence));
+ el('result').textContent=statusText({status:state})+'. Guides read: '+docs+'. Local steps checked: '+local+'. Package names checked: '+names+'. Skipped: '+skipped+'.'+(codes.length?' Findings: '+codes.join(', ')+'.':'');
+ el('snapshot').href='https://github.com/'+repo+'/tree/'+sha;
+}
+el('repos').onchange=()=>showSaved(Number(el('repos').value));
+filterSaved();
+loadProject(samples.broken,'broken');
+</script>
+</html>

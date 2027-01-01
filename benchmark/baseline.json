@@ -1,0 +1,502 @@
+[
+  {
+    "repo": "expressjs/express",
+    "sha": "2b40687138943154feb41dbf378b3c795db54c72",
+    "localChecked": 4
+  },
+  {
+    "repo": "sahat/hackathon-starter",
+    "sha": "e62029faa925a8d0ed9d963f3029afa8aa5585c7",
+    "localChecked": 6
+  },
+  {
+    "repo": "gothinkster/node-express-realworld-example-app",
+    "sha": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+    "localChecked": 2
+  },
+  {
+    "repo": "bradtraversy/node_passport_login",
+    "sha": "6545697043ad713aa1e46da214a13c952a9611ea",
+    "localChecked": 5
+  },
+  {
+    "repo": "mdn/express-locallibrary-tutorial",
+    "sha": "c58e408e8634765f0e32e60dd85de9f3dd65063d",
+    "localChecked": 8
+  },
+  {
+    "repo": "heroku/node-js-getting-started",
+    "sha": "8225dc9aa2da5bf03c63b97bf7a05ca9ff3aeb37",
+    "localChecked": 2
+  },
+  {
+    "repo": "socketio/chat-example",
+    "sha": "07a183a618aea3e1c7f63c8d9bb1fcb78a1e99e8",
+    "localChecked": 0
+  },
+  {
+    "repo": "taniarascia/webpack-boilerplate",
+    "sha": "4b2fb72fc022708c27c9ff88011b9c20cce61394",
+    "localChecked": 3
+  },
+  {
+    "repo": "louislam/uptime-kuma",
+    "sha": "f890e8941de7c53c782f225b5ed4012b097bd699",
+    "localChecked": 16
+  },
+  {
+    "repo": "hagopj13/node-express-boilerplate",
+    "sha": "179ae84efec61b14206d0305d941daed6c6d07f9",
+    "localChecked": 14
+  },
+  {
+    "repo": "typicode/json-server",
+    "sha": "e1c0e35969caf72df65f6f5e394b366d3c81fca9",
+    "localChecked": 0
+  },
+  {
+    "repo": "vercel/serve",
+    "sha": "fdb65e3ab49518711d5f6019e30c0e2f0bb7aebe",
+    "localChecked": 5
+  },
+  {
+    "repo": "axios/axios",
+    "sha": "e9c14fc86c19d0ae803f6b4f0cb318e6c94b1787",
+    "localChecked": 16
+  },
+  {
+    "repo": "fastify/fastify",
+    "sha": "cacaf30e2d2b7e476baa06760ccf9aea4cd1d49a",
+    "localChecked": 0
+  },
+  {
+    "repo": "juliangarnier/anime",
+    "sha": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+    "localChecked": 15
+  },
+  {
+    "repo": "hakimel/reveal.js",
+    "sha": "e240e175232fa2de660a02bc0d7bf5f655b159bb",
+    "localChecked": 0
+  },
+  {
+    "repo": "chartjs/Chart.js",
+    "sha": "1c935269fb6950c500804d2539eb3ad5ea26343c",
+    "localChecked": 0
+  },
+  {
+    "repo": "iamkun/dayjs",
+    "sha": "64ab52953f8146a8d45f6cff90b0e3fe4e2a0111",
+    "localChecked": 2
+  },
+  {
+    "repo": "markedjs/marked",
+    "sha": "91c6660ed7171f2170a164c160dc848feb71411a",
+    "localChecked": 11
+  },
+  {
+    "repo": "prettier/prettier",
+    "sha": "395fd1869d7207d88155f2176247fb44aced48e1",
+    "localChecked": 7
+  },
+  {
+    "repo": "lodash/lodash",
+    "sha": "2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8",
+    "localChecked": 5
+  },
+  {
+    "repo": "chalk/chalk",
+    "sha": "96a79b9fd859b1d0b9e2d2a6ea53803262f22a7f",
+    "localChecked": 0
+  },
+  {
+    "repo": "sindresorhus/ora",
+    "sha": "413994cb92cc3e895203ac02dae7aa7b75c01e76",
+    "localChecked": 0
+  },
+  {
+    "repo": "yargs/yargs",
+    "sha": "3f99b828f79b0e3a75acc9be0ce9eac571e6e363",
+    "localChecked": 0
+  },
+  {
+    "repo": "tj/commander.js",
+    "sha": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+    "localChecked": 2
+  },
+  {
+    "repo": "expressjs/generator",
+    "sha": "a1f384101a59cbade670e09b4d6f267c0759e9f1",
+    "localChecked": 0
+  },
+  {
+    "repo": "koajs/koa",
+    "sha": "573597e51e5b7af56bcc3b3fde376bd10e96b81d",
+    "localChecked": 10
+  },
+  {
+    "repo": "expressjs/cors",
+    "sha": "5317ebe670db2aaebc1d496eb5d33493deefb3ed",
+    "localChecked": 0
+  },
+  {
+    "repo": "expressjs/morgan",
+    "sha": "b1272e70812dbc504321eeb5a43d14b0822c150d",
+    "localChecked": 0
+  },
+  {
+    "repo": "helmetjs/helmet",
+    "sha": "6a011e7678f6e9f373b0057c57d8f4be880a87a9",
+    "localChecked": 0
+  },
+  {
+    "repo": "expressjs/body-parser",
+    "sha": "3767560e6de1fa7f981590545d4b1190890f5391",
+    "localChecked": 0
+  },
+  {
+    "repo": "expressjs/session",
+    "sha": "6f32312b6fcec056db7566e8d4f56cf8c1df87f3",
+    "localChecked": 0
+  },
+  {
+    "repo": "motdotla/dotenv",
+    "sha": "4c5450405612e4368e0d46d44da01942cf22a707",
+    "localChecked": 4
+  },
+  {
+    "repo": "remy/nodemon",
+    "sha": "0285b6a830a13b4b9b10e26a5c44e6dad31340c3",
+    "localChecked": 0
+  },
+  {
+    "repo": "node-fetch/node-fetch",
+    "sha": "8b3320d2a7c07bce4afc6b2bf6c3bbddda85b01f",
+    "localChecked": 2
+  },
+  {
+    "repo": "jquense/yup",
+    "sha": "ff31eee8a2b10c938bb3a22544d9e33957a8cf01",
+    "localChecked": 0
+  },
+  {
+    "repo": "date-fns/date-fns",
+    "sha": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "localChecked": 2
+  },
+  {
+    "repo": "sindresorhus/got",
+    "sha": "4167819633e1f340d1279e35a9996676dcbbc35f",
+    "localChecked": 0
+  },
+  {
+    "repo": "pinojs/pino",
+    "sha": "4a3746efaa3d36c9fcc64d5cb47edbba69dce9a7",
+    "localChecked": 0
+  },
+  {
+    "repo": "winstonjs/winston",
+    "sha": "ff0b79de8562bb322c390fbc82fe71c11f373428",
+    "localChecked": 4
+  },
+  {
+    "repo": "uuidjs/uuid",
+    "sha": "4337511b5539394296d45d1ce3e07daa51ce968a",
+    "localChecked": 5
+  },
+  {
+    "repo": "ai/nanoid",
+    "sha": "194748e3074ecf4252bde95afabf28141b83aade",
+    "localChecked": 0
+  },
+  {
+    "repo": "jashkenas/underscore",
+    "sha": "6b47c22d0271cc166391de342a71b024a609a48c",
+    "localChecked": 5
+  },
+  {
+    "repo": "jashkenas/backbone",
+    "sha": "79ce81ea7c55ab440fc201c964fe44706e5c57ac",
+    "localChecked": 0
+  },
+  {
+    "repo": "jquery/jquery",
+    "sha": "1bb74a971d615351d3b9af62ef8a0f0e4b1a6286",
+    "localChecked": 27
+  },
+  {
+    "repo": "moment/moment",
+    "sha": "c2a703a4d84aa57ee2722ff8fb4a8016279fb3c4",
+    "localChecked": 15
+  },
+  {
+    "repo": "isaacs/node-glob",
+    "sha": "ac0c63f8803609e4cce4580815f87fa94d09ecae",
+    "localChecked": 11
+  },
+  {
+    "repo": "npm/node-semver",
+    "sha": "10745038c12c6f98e0079b3f28365f28bf74f8e2",
+    "localChecked": 2
+  },
+  {
+    "repo": "highlightjs/highlight.js",
+    "sha": "5928b0971a17a11f435604ead10b3af3dc3d5cd6",
+    "localChecked": 10
+  },
+  {
+    "repo": "expressjs/cookie-parser",
+    "sha": "1f2a3a2037c4efe01605e064e7cc326008be7287",
+    "localChecked": 0
+  },
+  {
+    "repo": "psf/requests",
+    "sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/flask",
+    "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/click",
+    "sha": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/jinja",
+    "sha": "b09c8735acaa4c2672efd24a254c417c161c0ded",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/werkzeug",
+    "sha": "8c997aa1b7b7ebdf837be46896f26e1ac5d57ef9",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/itsdangerous",
+    "sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/markupsafe",
+    "sha": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "localChecked": 0
+  },
+  {
+    "repo": "pallets/quart",
+    "sha": "f60ff61dfa6011e2a43e3693256d737ffae6cfba",
+    "localChecked": 1
+  },
+  {
+    "repo": "encode/httpx",
+    "sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "localChecked": 0
+  },
+  {
+    "repo": "encode/starlette",
+    "sha": "a82d6354056b4a4e6454d95868677077b7fbb60d",
+    "localChecked": 0
+  },
+  {
+    "repo": "encode/uvicorn",
+    "sha": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+    "localChecked": 0
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "sha": "0a3e1fb457630be2825290c25cb681d915560c32",
+    "localChecked": 0
+  },
+  {
+    "repo": "fastapi/typer",
+    "sha": "df43d462110b7ae60c85fa1f9012e3ff14b498a2",
+    "localChecked": 0
+  },
+  {
+    "repo": "pydantic/pydantic",
+    "sha": "46d5cfee040fbf054d1cf761dc834b7c70bcdfbb",
+    "localChecked": 0
+  },
+  {
+    "repo": "pydantic/pydantic-settings",
+    "sha": "533010f0509559a6d4bc44ea72f721e69e23f77b",
+    "localChecked": 0
+  },
+  {
+    "repo": "python-poetry/poetry",
+    "sha": "1f82b0cfe5e50b3e8a79458ccbac9df67b82a76c",
+    "localChecked": 1
+  },
+  {
+    "repo": "psf/black",
+    "sha": "25038c7b9c4febfc3a9236d4b90f083bebcf3cc2",
+    "localChecked": 0
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "sha": "653e9c293291b41b9681f814cdfd15bae43b9cfa",
+    "localChecked": 2
+  },
+  {
+    "repo": "pytest-dev/pytest-cov",
+    "sha": "a8cb1260170754f2aff9022cfd252c488098e813",
+    "localChecked": 1
+  },
+  {
+    "repo": "pytest-dev/pytest-asyncio",
+    "sha": "1e5b49b99e5b6bdbf9c37739f1777884b6d22a73",
+    "localChecked": 0
+  },
+  {
+    "repo": "tox-dev/tox",
+    "sha": "9b921f9cf49d0760f2b0281d2c639dd11ae9b79d",
+    "localChecked": 0
+  },
+  {
+    "repo": "python-trio/trio",
+    "sha": "793f2671244b31ceec3c9159dba9545c275e493c",
+    "localChecked": 0
+  },
+  {
+    "repo": "agronholm/anyio",
+    "sha": "4078afb6268031c0268f32108a97a99c3265ff73",
+    "localChecked": 0
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "sha": "ab27bad433786d7b233cbd58d27bd9e20efd1914",
+    "localChecked": 2
+  },
+  {
+    "repo": "aio-libs/aiohttp",
+    "sha": "2413791790e00e00c539325eb82c4cc628d4c3f5",
+    "localChecked": 0
+  },
+  {
+    "repo": "boto/boto3",
+    "sha": "6b608a2fd11662a5df586d513f8526255a156236",
+    "localChecked": 3
+  },
+  {
+    "repo": "jazzband/pip-tools",
+    "sha": "882ff3fd282f8a0c12791880d9d47007956f3cfb",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/pip",
+    "sha": "a7ab6dae11d126342e0ec2e4e51837636d70d719",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/build",
+    "sha": "d32859f0a174b6911526441fa5ebf541551868b8",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/wheel",
+    "sha": "f5ccd6db79dd9f1de9497ddb72bc022583a5c51c",
+    "localChecked": 1
+  },
+  {
+    "repo": "pypa/virtualenv",
+    "sha": "63129fe2c1a9afa0d84cca0aa991a803ff9d19ce",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/packaging",
+    "sha": "2903858e691f5e135cd4b95c2f7667b942da90ae",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/sampleproject",
+    "sha": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/twine",
+    "sha": "ecad921d4a44091bf01d5b9ec8833d51bfdf58eb",
+    "localChecked": 0
+  },
+  {
+    "repo": "pypa/pipx",
+    "sha": "0804e40807c333b5fac3a3432747054ae26eed91",
+    "localChecked": 1
+  },
+  {
+    "repo": "pypa/setuptools",
+    "sha": "049ae8e3083514378aedb352a2017fbc306bd126",
+    "localChecked": 0
+  },
+  {
+    "repo": "Textualize/rich",
+    "sha": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+    "localChecked": 1
+  },
+  {
+    "repo": "Textualize/textual",
+    "sha": "f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+    "localChecked": 0
+  },
+  {
+    "repo": "tqdm/tqdm",
+    "sha": "58cfdc637a73d96aa9b0869438727e6eb1e47585",
+    "localChecked": 0
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "sha": "23fde017483ad355062e9d82f133db71064b03d0",
+    "localChecked": 3
+  },
+  {
+    "repo": "henriquebastos/python-decouple",
+    "sha": "0573e6f96637f08fb4cb85e0552f0622d36827d4",
+    "localChecked": 1
+  },
+  {
+    "repo": "theskumar/python-dotenv",
+    "sha": "3343253353f8a1a3acef6b2563c8f9a5d3206a4c",
+    "localChecked": 4
+  },
+  {
+    "repo": "python-humanize/humanize",
+    "sha": "5455ef847853c62582bcb03092e85b042ab45ad8",
+    "localChecked": 1
+  },
+  {
+    "repo": "python-babel/babel",
+    "sha": "0e03dd244135d84927626faa1f4f7a13ff69b84d",
+    "localChecked": 2
+  },
+  {
+    "repo": "PyCQA/flake8",
+    "sha": "7773f57fbe72d55f0bc32908ed4b81c34b8d3a29",
+    "localChecked": 0
+  },
+  {
+    "repo": "PyCQA/isort",
+    "sha": "96ddb65c1e2f80d653056a944a3d69e28bcb28a4",
+    "localChecked": 0
+  },
+  {
+    "repo": "PyCQA/pycodestyle",
+    "sha": "b157cc3b7e73870a87d59151001b9687395c73a2",
+    "localChecked": 3
+  },
+  {
+    "repo": "PyCQA/mccabe",
+    "sha": "7f9921b7c4eef88d3926b94d8b52f732255833db",
+    "localChecked": 0
+  },
+  {
+    "repo": "pylint-dev/pylint",
+    "sha": "99647994e72f32e1808a007d8986e73afccc009c",
+    "localChecked": 0
+  },
+  {
+    "repo": "pygments/pygments",
+    "sha": "20a546bcd3567d637bac057203fc156a9e5823a6",
+    "localChecked": 1
+  }
+]
